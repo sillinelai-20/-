@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174c43">
+  <title>語文自學樂園｜香港的公用事業</title>
+  <style>
+    :root {
+      --ink: #20332f;
+      --muted: #6d7d77;
+      --green: #174c43;
+      --green-2: #23685b;
+      --mint: #dfeee6;
+      --mint-light: #eef6f0;
+      --cream: #f7f5ef;
+      --paper: #ffffff;
+      --orange: #e9854f;
+      --orange-light: #fff0e6;
+      --yellow: #f4c85a;
+      --yellow-light: #fff8df;
+      --line: #e3e8e3;
+      --danger: #b65342;
+      --shadow: 0 12px 36px rgba(31, 61, 52, .08);
+      --shadow-small: 0 5px 18px rgba(31, 61, 52, .08);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: "PingFang HK", "PingFang TC", "Noto Sans TC", "Noto Sans HK", "Microsoft JhengHei", sans-serif;
+      font-feature-settings: "locl" 1;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid #e8a73d;
+      outline-offset: 3px;
+    }
+    button { -webkit-tap-highlight-color: transparent; }
+    .hidden { display: none !important; }
+    .icon { width: 22px; height: 22px; flex: 0 0 auto; }
+
+    /* 共用元件 */
+    .topbar {
+      height: 82px;
+      padding: 0 clamp(20px, 4vw, 58px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: rgba(247, 245, 239, .94);
+      border-bottom: 1px solid rgba(23, 76, 67, .08);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+    .brand-mark {
+      width: 45px;
+      height: 45px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--green);
+      transform: rotate(-3deg);
+      box-shadow: 0 5px 0 #0e3831;
+    }
+    .brand-mark .icon { width: 26px; height: 26px; }
+    .brand-name { font-size: 20px; font-weight: 800; letter-spacing: .04em; }
+    .brand-sub { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; letter-spacing: .06em; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .star-pill, .sound-btn {
+      min-height: 43px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 9px 15px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .star-pill { color: #785612; background: var(--yellow-light); border-color: #f0dfad; }
+    .star-pill .icon { color: #d69a20; fill: #f4c85a; }
+    .sound-btn { cursor: pointer; transition: .2s ease; }
+    .sound-btn:hover { background: var(--mint-light); border-color: #b9d2c4; }
+    .sound-btn .icon { width: 19px; height: 19px; }
+    #main { width: min(1220px, calc(100% - 40px)); margin: 0 auto; padding: 34px 0 50px; }
+    .primary-btn, .secondary-btn, .text-btn {
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 800;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .primary-btn {
+      min-height: 52px;
+      padding: 13px 24px;
+      border-radius: 15px;
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 5px 0 #0d362f;
+    }
+    .primary-btn:hover { background: var(--green-2); transform: translateY(-2px); box-shadow: 0 7px 0 #0d362f; }
+    .primary-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #0d362f; }
+    .primary-btn.orange { background: var(--orange); box-shadow: 0 5px 0 #bb5e32; }
+    .primary-btn.orange:hover { background: #f0915d; box-shadow: 0 7px 0 #bb5e32; }
+    .primary-btn:disabled { cursor: not-allowed; opacity: .45; transform: none; box-shadow: 0 3px 0 #99a39f; }
+    .secondary-btn {
+      min-height: 48px;
+      padding: 11px 20px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1.5px solid #cad8d1;
+      color: var(--green);
+    }
+    .secondary-btn:hover { background: var(--mint-light); border-color: var(--green-2); }
+    .text-btn { background: transparent; color: var(--green); padding: 8px 4px; }
+    .text-btn:hover { color: var(--orange); }
+    .eyebrow { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--green-2); }
+    .section-title { margin: 0; font-size: clamp(22px, 2.4vw, 29px); letter-spacing: .02em; }
+    .section-sub { color: var(--muted); font-size: 14px; margin: 8px 0 0; line-height: 1.7; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-small); }
+
+    /* 首頁 */
+    .home-layout { display: grid; grid-template-columns: minmax(0, 1fr) 285px; gap: 24px; align-items: start; }
+    .home-hero {
+      min-height: 310px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      background: var(--mint);
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      align-items: center;
+      padding: 38px 34px 32px 42px;
+      border: 1px solid #d2e5d8;
+    }
+    .home-hero::before {
+      content: "";
+      position: absolute;
+      width: 230px; height: 230px;
+      border: 1px solid rgba(23, 76, 67, .11);
+      border-radius: 50%;
+      right: -60px; top: -90px;
+      box-shadow: 0 0 0 32px rgba(255,255,255,.15), 0 0 0 70px rgba(255,255,255,.12);
+    }
+    .hero-copy { position: relative; z-index: 2; }
+    .hero-copy h1 { font-size: clamp(31px, 3.6vw, 46px); line-height: 1.22; margin: 13px 0 14px; letter-spacing: .02em; }
+    .hero-copy p { color: #526a62; line-height: 1.85; margin: 0 0 24px; max-width: 470px; font-size: 15px; }
+    .hero-mascot { align-self: end; justify-self: center; width: min(245px, 100%); position: relative; z-index: 2; }
+    .mascot-svg { display: block; width: 100%; height: auto; }
+    .mini-note {
+      position: absolute;
+      right: 4px;
+      top: 16px;
+      background: #fff;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 13px;
+      border-radius: 13px 13px 13px 3px;
+      box-shadow: var(--shadow-small);
+      transform: rotate(4deg);
+    }
+    .category-section { margin-top: 30px; }
+    .section-heading-row { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 16px; }
+    .tiny-label { color: var(--muted); font-size: 13px; }
+    .category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .category-card {
+      position: relative;
+      text-align: left;
+      padding: 20px;
+      min-height: 145px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: .2s ease;
+      overflow: hidden;
+    }
+    .category-card:hover { transform: translateY(-3px); border-color: #a9c9b8; box-shadow: var(--shadow); }
+    .category-card.featured { grid-column: 1 / -1; min-height: 132px; background: #fffdf8; border-color: #e8dfcb; }
+    .category-top { display: flex; align-items: center; gap: 13px; }
+    .category-icon {
+      width: 46px; height: 46px;
+      display: grid; place-items: center;
+      border-radius: 14px;
+      background: var(--mint-light);
+      color: var(--green);
+    }
+    .category-card:nth-child(3) .category-icon { background: var(--orange-light); color: var(--orange); }
+    .category-card:nth-child(4) .category-icon { background: var(--yellow-light); color: #a67719; }
+    .category-title { font-weight: 800; font-size: 18px; }
+    .category-desc { margin: 11px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .category-arrow { position: absolute; right: 18px; top: 21px; color: #8aa097; }
+    .subcategory-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .subcategory {
+      border: 1px solid #e1e7df;
+      background: #fff;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .subcategory:hover, .subcategory.active { color: var(--green); background: var(--mint); border-color: #b7d5c2; }
+    .new-badge { background: var(--orange); color: white; font-size: 10px; border-radius: 6px; padding: 2px 5px; }
+    .side-stack { display: grid; gap: 18px; }
+    .progress-card { padding: 23px; }
+    .progress-card h3, .method-card h3 { margin: 0; font-size: 17px; }
+    .big-star-number { display: flex; align-items: center; gap: 12px; margin: 20px 0 8px; }
+    .big-star-number .icon { width: 40px; height: 40px; color: #d69a20; fill: var(--yellow); }
+    .big-star-number strong { font-size: 38px; line-height: 1; }
+    .big-star-number span { color: var(--muted); font-size: 13px; align-self: end; padding-bottom: 4px; }
+    .progress-message { font-size: 13px; line-height: 1.7; color: var(--muted); margin: 0; }
+    .method-card { padding: 23px; background: var(--green); color: #fff; border-color: var(--green); }
+    .method-card h3 { margin-bottom: 17px; }
+    .mini-method { display: grid; gap: 13px; }
+    .mini-method-item { display: flex; gap: 11px; align-items: center; font-size: 13px; }
+    .mini-method-item b { width: 29px; height: 29px; border-radius: 9px; display: grid; place-items: center; background: rgba(255,255,255,.13); color: #f8d47f; font-size: 15px; }
+    .mini-method-item span { color: #e5f0eb; line-height: 1.4; }
+    .encourage-note { padding: 18px 20px; background: var(--yellow-light); border: 1px dashed #dfc77d; border-radius: 18px; font-size: 13px; line-height: 1.75; color: #70591e; }
+
+    /* 介紹頁 */
+    .breadcrumb { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+    .breadcrumb button { border: 0; padding: 0; background: transparent; cursor: pointer; color: var(--green); }
+    .intro-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); gap: 24px; }
+    .intro-main { padding: clamp(26px, 4vw, 44px); position: relative; overflow: hidden; }
+    .intro-heading { display: flex; align-items: center; gap: 14px; }
+    .intro-heading .category-icon { width: 54px; height: 54px; }
+    .intro-heading h1 { margin: 0; font-size: clamp(28px, 4vw, 38px); }
+    .intro-heading p { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+    .assistant-row { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 20px; margin: 28px 0; }
+    .assistant-row .mascot-svg { width: 150px; }
+    .speech-bubble { position: relative; background: var(--mint-light); border: 1px solid #d6e8dc; border-radius: 20px 20px 20px 6px; padding: 22px; }
+    .assistant-name { color: var(--green-2); font-weight: 800; font-size: 13px; margin-bottom: 7px; }
+    .speech-bubble p { margin: 0; font-size: 16px; line-height: 1.9; }
+    .listen-link { margin-top: 12px; padding: 0; border: 0; background: transparent; color: var(--green); font-size: 13px; font-weight: 800; cursor: pointer; display: inline-flex; gap: 7px; align-items: center; }
+    .listen-link .icon { width: 18px; height: 18px; }
+    .practice-meta { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 24px; }
+    .meta-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 9px; background: #f5f6f3; color: #63736d; font-size: 12px; font-weight: 700; }
+    .meta-chip .icon { width: 16px; height: 16px; }
+    .intro-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .start-note { color: var(--muted); font-size: 12px; }
+    .intro-checklist { padding: 28px; }
+    .intro-checklist h2 { margin: 0 0 7px; font-size: 21px; }
+    .intro-checklist > p { margin: 0 0 23px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .intro-step { display: flex; gap: 14px; position: relative; padding-bottom: 23px; }
+    .intro-step:last-child { padding-bottom: 0; }
+    .intro-step:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 39px; height: calc(100% - 37px); width: 2px; background: #dce8df; }
+    .step-character { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 12px; background: var(--mint); color: var(--green); display: grid; place-items: center; font-weight: 900; font-size: 18px; }
+    .intro-step:nth-child(4) .step-character { background: var(--orange-light); color: var(--orange); }
+    .intro-step strong { display: block; font-size: 15px; margin: 1px 0 4px; }
+    .intro-step p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+
+    /* 做題頁 */
+    .practice-top { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+    .back-btn { border: 0; background: transparent; display: inline-flex; align-items: center; gap: 8px; color: var(--green); cursor: pointer; font-weight: 800; padding: 8px 0; }
+    .question-progress-text { font-size: 13px; color: var(--muted); font-weight: 700; }
+    .question-dots { display: flex; gap: 6px; margin-top: 7px; }
+    .question-picker { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; margin-top: 8px; max-width: 520px; }
+    .question-picker .pick-label { font-size: 12px; font-weight: 800; color: var(--green); }
+    .question-pick { min-width: 34px; height: 34px; border: 1px solid #c9ddd2; background: #fff; border-radius: 10px; cursor: pointer; font-weight: 800; color: var(--green); }
+    .question-pick.current { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .question-pick.done:not(.current) { background: #e5f3ea; }
+    .mini-picker { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; }
+    .question-dot { width: 28px; height: 5px; border-radius: 99px; background: #dce3de; }
+    .question-dot.done { background: #8db9a1; }
+    .question-dot.current { background: var(--orange); }
+    .practice-layout { display: grid; grid-template-columns: minmax(0, 1fr) 305px; gap: 24px; align-items: start; }
+    .question-card { padding: clamp(24px, 3.5vw, 40px); min-height: 520px; }
+    .question-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 25px; }
+    .question-type { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; background: var(--mint-light); color: var(--green); border-radius: 9px; font-size: 12px; font-weight: 800; }
+    .step-count { color: var(--muted); font-size: 13px; font-weight: 700; }
+    .instruction { display: flex; gap: 13px; align-items: flex-start; margin-bottom: 22px; }
+    .instruction-number { flex: 0 0 auto; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: var(--green); color: #fff; font-size: 21px; font-weight: 900; }
+    .instruction h1 { margin: 0 0 4px; font-size: 23px; }
+    .instruction p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .sentence-box { background: #fafaf7; border: 1px solid #e7e8e1; border-radius: 18px; padding: 25px 24px; margin: 18px 0; }
+    .sentence { font-size: clamp(19px, 2.2vw, 24px); line-height: 2.05; font-weight: 650; letter-spacing: .035em; }
+    .blank {
+      display: inline-block;
+      min-width: 92px;
+      margin: 0 5px;
+      border-bottom: 3px solid var(--orange);
+      color: var(--green);
+      text-align: center;
+      line-height: 1.4;
+      vertical-align: baseline;
+    }
+    .blank.filled { color: var(--green-2); background: var(--mint); border-radius: 8px 8px 0 0; padding: 0 8px; }
+    .sentence-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 13px; }
+    .sentence-tip { color: var(--muted); font-size: 12px; }
+    .small-listen { border: 1px solid #cddbd3; background: #fff; color: var(--green); border-radius: 999px; padding: 8px 13px; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; font-size: 12px; font-weight: 800; }
+    .small-listen:hover { background: var(--mint-light); }
+    .retry-read { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .retry-read-ask { color: var(--green); font-size: 13px; font-weight: 800; }
+    .small-listen .icon { width: 17px; height: 17px; }
+    .action-row { display: flex; justify-content: flex-end; align-items: center; gap: 13px; margin-top: 25px; }
+    .action-row .left-note { margin-right: auto; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .keyword-prompt { font-size: 14px; font-weight: 800; margin: 23px 0 12px; }
+    .keyword-list, .option-list { display: flex; flex-wrap: wrap; gap: 11px; }
+    .keyword-btn {
+      border: 1.5px solid #dbe3dd;
+      background: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 750;
+      font-size: 16px;
+      transition: .16s ease;
+    }
+    .keyword-btn:hover { border-color: #80ad96; background: var(--mint-light); }
+    .keyword-btn.wrong { border-color: #db9d8e; background: #fff5f1; animation: shake .25s linear; }
+    .keyword-btn.correct { border-color: #6d9f83; background: var(--mint); color: var(--green); box-shadow: inset 0 0 0 1px #6d9f83; }
+    .inline-feedback { margin-top: 16px; padding: 13px 15px; border-radius: 13px; font-size: 13px; line-height: 1.7; display: flex; align-items: flex-start; gap: 9px; }
+    .inline-feedback.success { background: var(--mint-light); color: var(--green); border: 1px solid #d4e7da; }
+    .inline-feedback.error { background: #fff4f0; color: var(--danger); border: 1px solid #f1d8d0; }
+    .inline-feedback .icon { width: 19px; height: 19px; margin-top: 1px; }
+    .option-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 18px 0; }
+    .option-btn {
+      min-height: 58px;
+      border: 1.5px solid #dce4de;
+      background: #fff;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 800;
+      transition: .16s ease;
+      position: relative;
+    }
+    .option-btn:hover { border-color: #8fb29e; background: var(--mint-light); transform: translateY(-2px); }
+    .option-btn.selected { border: 2px solid var(--green); color: var(--green); background: var(--mint); }
+    .option-btn.correct { border: 2px solid #4c8a67; color: var(--green); background: var(--mint); }
+    .option-btn.wrong { border-color: #d58d7d; background: #fff5f1; color: var(--danger); }
+    .try-preview { padding: 18px; border-radius: 15px; background: var(--yellow-light); border: 1px dashed #dfc775; margin-top: 15px; }
+    .try-preview-label { font-size: 12px; color: #876b23; font-weight: 800; margin-bottom: 6px; }
+    .try-preview .sentence { font-size: 18px; line-height: 1.9; }
+    .final-success { text-align: center; padding: 10px 0 0; }
+    .success-seal { width: 72px; height: 72px; display: grid; place-items: center; margin: 0 auto 16px; border-radius: 50%; color: #fff; background: var(--green); box-shadow: 0 0 0 10px var(--mint); }
+    .success-seal .icon { width: 38px; height: 38px; }
+    .final-success h2 { margin: 0 0 8px; font-size: 27px; }
+    .final-success p { color: var(--muted); line-height: 1.8; margin: 0 auto; max-width: 480px; font-size: 14px; }
+    .answer-explain { margin: 20px auto 0; max-width: 470px; background: var(--mint-light); border-radius: 14px; padding: 14px; font-size: 13px; line-height: 1.7; text-align: left; }
+
+    /* 檢查表及提示 */
+    .checklist-card { padding: 24px; position: sticky; top: 104px; }
+    .checklist-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 19px; }
+    .checklist-head h2 { margin: 0; font-size: 18px; }
+    .checklist-head span { font-size: 11px; color: var(--muted); }
+    .check-step { display: flex; gap: 12px; align-items: center; position: relative; min-height: 55px; }
+    .check-step:not(:last-of-type)::after { content: ""; position: absolute; left: 16px; top: 43px; height: 24px; width: 2px; background: #e0e6e2; }
+    .check-circle { width: 34px; height: 34px; flex: 0 0 auto; border-radius: 50%; border: 2px solid #d7e0da; background: #fff; display: grid; place-items: center; color: #8b9993; font-size: 14px; font-weight: 900; z-index: 1; }
+    .check-circle .icon { width: 17px; height: 17px; }
+    .check-step strong { display: block; font-size: 14px; }
+    .check-step small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .check-step.current .check-circle { background: var(--orange); border-color: var(--orange); color: #fff; box-shadow: 0 0 0 5px var(--orange-light); }
+    .check-step.current strong { color: var(--orange); }
+    .check-step.done .check-circle { background: var(--green); border-color: var(--green); color: #fff; }
+    .check-step.done strong { color: var(--green); }
+    .helper-box { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .helper-btn { width: 100%; border: 1px dashed #d4b968; background: var(--yellow-light); color: #785d19; border-radius: 13px; padding: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .helper-btn:hover { background: #fff3c6; }
+    .helper-btn .icon { width: 19px; height: 19px; }
+    .helper-caption { text-align: center; color: var(--muted); font-size: 11px; margin: 8px 0 0; }
+    .hint-card { margin-top: 12px; border-radius: 14px; background: #fffaf0; border: 1px solid #eeddb5; padding: 14px; font-size: 12px; line-height: 1.75; color: #6f5b2d; }
+    .hint-card strong { display: block; color: #5c471b; margin-bottom: 3px; }
+    .hint-card p { margin: 0 0 8px; }
+    .hint-card p:last-child { margin-bottom: 0; }
+    .hint-keyword { display: inline-block; background: #fff; border: 1px solid #e5cd8e; padding: 1px 7px; border-radius: 6px; font-weight: 900; }
+
+    /* 完成頁 */
+    .result-card { max-width: 720px; margin: 22px auto 0; padding: clamp(30px, 5vw, 52px); text-align: center; position: relative; overflow: hidden; }
+    .result-card::before, .result-card::after { content: ""; position: absolute; width: 150px; height: 150px; border-radius: 50%; background: var(--mint); opacity: .65; }
+    .result-card::before { left: -85px; top: -70px; }
+    .result-card::after { right: -90px; bottom: -85px; }
+    .result-badge { width: 100px; height: 100px; margin: 0 auto 22px; position: relative; z-index: 1; }
+    .result-card h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 38px); position: relative; z-index: 1; }
+    .result-card > p { margin: 0 auto; color: var(--muted); line-height: 1.8; max-width: 500px; position: relative; z-index: 1; }
+    .result-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 30px 0; position: relative; z-index: 1; }
+    .result-stat { background: #f7f8f5; border: 1px solid var(--line); border-radius: 16px; padding: 18px 10px; }
+    .result-stat strong { display: block; font-size: 27px; color: var(--green); }
+    .result-stat span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
+    .result-actions { display: flex; justify-content: center; gap: 13px; flex-wrap: wrap; position: relative; z-index: 1; }
+    .result-encourage { margin-top: 24px; color: var(--green); font-weight: 800; font-size: 14px; position: relative; z-index: 1; }
+
+    /* 對話框、獎勵 */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 20px; background: rgba(20, 42, 36, .45); }
+    .modal { width: min(460px, 100%); background: #fff; border-radius: 25px; padding: 30px; box-shadow: 0 30px 90px rgba(15, 45, 36, .22); text-align: center; animation: pop .25s ease; }
+    .modal-icon { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; margin: 0 auto 16px; background: var(--mint); color: var(--green); }
+    .modal h2 { margin: 0 0 10px; font-size: 24px; }
+    .modal p { margin: 0 0 20px; color: var(--muted); line-height: 1.8; font-size: 14px; }
+    .modal-skill { text-align: left; background: var(--mint-light); border-radius: 14px; padding: 15px; margin-bottom: 22px; font-size: 13px; line-height: 1.7; }
+    .modal-actions { display: flex; gap: 11px; justify-content: center; flex-wrap: wrap; }
+    .modal.mini-modal { width: min(600px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; text-align: left; }
+    .mini-heading { text-align: center; }
+    .mini-heading p { margin-bottom: 16px; }
+    .mini-skill { background: var(--mint-light); border: 1px solid #d6e8dc; border-radius: 14px; padding: 14px 16px; color: #355d51; font-size: 13px; line-height: 1.75; }
+    .mini-step-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .mini-step-item { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border-radius: 10px; background: #f7f8f5; color: #526a62; font-size: 11px; font-weight: 750; }
+    .mini-step-item span { width: 20px; height: 20px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 6px; background: var(--mint); color: var(--green); font-weight: 900; }
+    .mini-passage { white-space: pre-line; max-height: 245px; overflow-y: auto; }
+    .reorder-bank { display: flex; flex-wrap: wrap; gap: 9px; margin: 14px 0; }
+    .reorder-token { border: 1.5px solid #d5e0d9; border-radius: 11px; background: #fff; padding: 9px 13px; color: var(--green); cursor: pointer; font-weight: 800; }
+    .reorder-token:hover { background: var(--mint-light); border-color: #8fb29e; }
+    .reorder-token:disabled { opacity: .3; cursor: default; }
+    .reorder-answer { min-height: 66px; display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 12px; border: 1.5px dashed #b9cec0; border-radius: 13px; background: var(--mint-light); }
+    .reorder-answer:empty::before { content: "按上面字詞，依次排列答案"; color: var(--muted); font-size: 12px; }
+    .reorder-answer .reorder-token { background: #fff; padding: 7px 10px; }
+    .mini-task { margin-top: 18px; }
+    .mini-task h3 { margin: 0 0 10px; font-size: 17px; }
+    .mini-task p { color: var(--ink); margin: 0 0 12px; }
+    .mini-example, .mini-passage { background: #fafaf7; border: 1px solid #e5e8e1; border-radius: 14px; padding: 16px; line-height: 1.9; font-size: 15px; }
+    .mini-example { color: var(--green); font-weight: 750; }
+    .mini-prompt { margin: 15px 0 9px !important; font-weight: 800; font-size: 14px; }
+    .mini-textarea, .mini-input {
+      width: 100%; border: 1.5px solid #ccd9d1; border-radius: 13px; background: #fff;
+      color: var(--ink); padding: 13px 15px; outline: none; transition: .18s ease;
+    }
+    .mini-textarea { min-height: 105px; resize: vertical; line-height: 1.75; }
+    .mini-input { min-height: 50px; font-size: 18px; }
+    .mini-textarea:focus, .mini-input:focus { border-color: var(--green-2); box-shadow: 0 0 0 4px var(--mint-light); }
+    .mini-input-note { color: var(--muted) !important; font-size: 11px; margin: 7px 0 0 !important; }
+    .mini-choice-list { display: grid; gap: 9px; margin-top: 13px; }
+    .mini-choice {
+      width: 100%; min-height: 48px; padding: 11px 14px; text-align: left; cursor: pointer;
+      border: 1.5px solid #dce4de; border-radius: 12px; background: #fff; font-weight: 650;
+    }
+    .mini-choice:hover { background: var(--mint-light); border-color: #94b5a3; }
+    .mini-choice.selected { background: var(--mint); border-color: var(--green); color: var(--green); }
+    .mini-feedback { margin-top: 13px; border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.7; }
+    .mini-feedback.success { background: var(--mint-light); color: var(--green); border: 1px solid #cfe4d7; }
+    .mini-feedback.error { background: #fff4f0; color: var(--danger); border: 1px solid #f1d8d0; }
+    .mini-hint { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--yellow-light); border: 1px dashed #dfc77d; color: #70591e; font-size: 13px; line-height: 1.7; }
+    .mini-tools { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+    .mini-tool-btn { border: 1px solid #cddbd3; background: #fff; color: var(--green); border-radius: 999px; padding: 8px 12px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; font-weight: 800; }
+    .mini-tool-btn:hover { background: var(--mint-light); }
+    .mini-tool-btn .icon { width: 17px; height: 17px; }
+    .dictation-words { display: flex; flex-wrap: wrap; gap: 9px; margin: 13px 0; }
+    .dictation-word { min-width: 76px; text-align: center; padding: 10px 14px; border-radius: 11px; background: var(--mint-light); color: var(--green); font-size: 18px; font-weight: 850; }
+    .dictation-covered { padding: 22px 16px; border-radius: 14px; background: var(--green); color: #fff; text-align: center; font-size: 16px; font-weight: 800; line-height: 1.7; }
+    .mini-modal .modal-actions { margin-top: 20px; justify-content: flex-end; }
+    .mini-modal .modal-actions .primary-btn { min-height: 46px; }
+    #reward-toast { position: fixed; top: 100px; left: 50%; transform: translate(-50%, -20px); z-index: 100; opacity: 0; pointer-events: none; background: #fff; border: 1px solid #ead79e; border-radius: 16px; box-shadow: 0 12px 40px rgba(77, 60, 20, .16); padding: 13px 20px; display: flex; align-items: center; gap: 11px; font-weight: 800; color: #6d5316; transition: .25s ease; white-space: nowrap; }
+    #reward-toast.show { opacity: 1; transform: translate(-50%, 0); }
+    #reward-toast .icon { color: #d69a20; fill: var(--yellow); width: 28px; height: 28px; }
+    #confetti { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
+    .confetti-piece { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 3px; animation: confettiFall 1.8s ease-in forwards; }
+    .footer-note { text-align: center; color: #87948f; font-size: 12px; line-height: 1.7; padding: 4px 20px 30px; }
+
+    /* 小語學習助手對話 */
+    .chat-launcher {
+      position: fixed; right: 24px; bottom: 24px; z-index: 85; border: 0; cursor: pointer;
+      min-height: 54px; padding: 13px 20px; border-radius: 999px; display: flex; align-items: center; gap: 9px;
+      background: var(--orange); color: #fff; font-weight: 850; box-shadow: 0 6px 0 #b95c31, 0 14px 32px rgba(72, 48, 29, .2);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .chat-launcher:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #b95c31, 0 16px 34px rgba(72, 48, 29, .22); }
+    .chat-launcher .icon { width: 23px; height: 23px; }
+    .chat-panel {
+      position: fixed; right: 24px; bottom: 92px; z-index: 86; width: min(390px, calc(100vw - 32px));
+      height: min(610px, calc(100vh - 122px)); display: flex; flex-direction: column; overflow: hidden;
+      border: 1px solid #d6e1da; border-radius: 24px; background: #fff; box-shadow: 0 24px 70px rgba(21, 54, 44, .22);
+      isolation: isolate;
+    }
+    .chat-header { flex: 0 0 auto; display: flex; align-items: center; gap: 11px; padding: 16px 17px; background: var(--green); color: #fff; }
+    .chat-avatar { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 13px; background: #f8efd5; color: var(--green); }
+    .chat-avatar .icon { width: 24px; height: 24px; }
+    .chat-title { min-width: 0; flex: 1; }
+    .chat-title h2 { margin: 0; font-size: 17px; }
+    .chat-status { display: flex; align-items: center; gap: 5px; margin-top: 3px; color: #d8ebe1; font-size: 11px; }
+    .chat-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #9ed5ae; }
+    .chat-close { width: 35px; height: 35px; display: grid; place-items: center; border: 0; border-radius: 10px; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
+    .chat-close:hover { background: rgba(255,255,255,.2); }
+    .chat-close .icon { width: 19px; height: 19px; }
+    .chat-messages { flex: 1; min-height: 0; overflow-y: auto; padding: 17px 15px 10px; background: #f7f7f2; }
+    .chat-message { display: flex; margin-bottom: 12px; }
+    .chat-message.user { justify-content: flex-end; }
+    .chat-bubble { max-width: 88%; padding: 11px 13px; border-radius: 15px 15px 15px 4px; background: #fff; border: 1px solid #e2e7e1; color: var(--ink); font-size: 13px; line-height: 1.75; white-space: pre-line; box-shadow: 0 2px 8px rgba(33, 58, 49, .04); }
+    .chat-message.user .chat-bubble { border: 0; border-radius: 15px 15px 4px 15px; background: var(--green); color: #fff; }
+    .chat-speak { margin-top: 7px; padding: 0; display: inline-flex; align-items: center; gap: 5px; border: 0; background: transparent; color: var(--green-2); cursor: pointer; font-size: 11px; font-weight: 800; }
+    .chat-speak .icon { width: 15px; height: 15px; }
+    .chat-typing { display: inline-flex; align-items: center; gap: 4px; padding: 13px 15px; border-radius: 15px 15px 15px 4px; background: #fff; border: 1px solid #e2e7e1; }
+    .chat-typing i { width: 6px; height: 6px; border-radius: 50%; background: #8aa397; animation: typing 1s infinite ease-in-out; }
+    .chat-typing i:nth-child(2) { animation-delay: .15s; }
+    .chat-typing i:nth-child(3) { animation-delay: .3s; }
+    .chat-quick-wrap { flex: 0 0 auto; padding: 10px 13px 8px; background: #fff; border-top: 1px solid #e7ebe6; }
+    .chat-quick-label { margin-bottom: 7px; color: var(--muted); font-size: 10px; font-weight: 700; }
+    .chat-quick-list { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; }
+    .chat-quick { flex: 0 0 auto; border: 1px solid #cddbd3; border-radius: 999px; background: var(--mint-light); color: var(--green); padding: 7px 10px; cursor: pointer; font-size: 11px; font-weight: 800; }
+    .chat-quick:hover { background: var(--mint); }
+    .chat-quick:disabled { opacity: .45; cursor: not-allowed; }
+    .chat-form { flex: 0 0 auto; display: flex; gap: 8px; padding: 8px 13px 10px; background: #fff; }
+    .chat-input { min-width: 0; flex: 1; height: 43px; border: 1.5px solid #d1ddd5; border-radius: 12px; padding: 9px 12px; color: var(--ink); outline: none; font-size: 13px; }
+    .chat-input:focus { border-color: var(--green-2); box-shadow: 0 0 0 3px var(--mint-light); }
+    .chat-send { width: 43px; height: 43px; flex: 0 0 auto; display: grid; place-items: center; border: 0; border-radius: 12px; background: var(--orange); color: #fff; cursor: pointer; }
+    .chat-send:hover { background: #d97542; }
+    .chat-send:disabled { opacity: .45; cursor: not-allowed; }
+    .chat-send .icon { width: 20px; height: 20px; }
+    .chat-privacy { flex: 0 0 auto; padding: 0 12px 8px; background: #fff; color: #87948f; text-align: center; font-size: 9px; }
+    @keyframes chatIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes typing { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-3px); } }
+
+    @keyframes shake { 0%,100%{transform:translateX(0)} 33%{transform:translateX(-4px)} 66%{transform:translateX(4px)} }
+    @keyframes pop { from{opacity:0; transform:scale(.94)} to{opacity:1; transform:scale(1)} }
+    @keyframes confettiFall { to { transform: translateY(105vh) rotate(600deg); opacity: .1; } }
+
+    @media (max-width: 980px) {
+      .home-layout { grid-template-columns: 1fr; }
+      .side-stack { grid-template-columns: repeat(2, 1fr); }
+      .encourage-note { grid-column: 1 / -1; }
+      .intro-layout, .practice-layout { grid-template-columns: 1fr; }
+      .checklist-card { position: static; }
+      .checklist-card .checklist-body { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .check-step { min-height: auto; align-items: flex-start; }
+      .check-step:not(:last-of-type)::after { display: none; }
+      .check-step small { display: none; }
+      .helper-box { margin-top: 18px; }
+    }
+    @media (max-width: 680px) {
+      .topbar { height: 70px; padding: 0 16px; }
+      .brand-sub, .sound-label { display: none; }
+      .brand-name { font-size: 17px; }
+      .brand-mark { width: 39px; height: 39px; border-radius: 12px; }
+      .star-pill, .sound-btn { min-height: 39px; padding: 7px 11px; }
+      #main { width: min(100% - 28px, 1220px); padding-top: 20px; }
+      .home-hero { grid-template-columns: 1fr; padding: 28px 24px 0; min-height: auto; }
+      .hero-copy h1 { font-size: 32px; }
+      .hero-mascot { width: 180px; margin-top: 10px; }
+      .mini-note { top: -3px; right: 10px; }
+      .category-grid { grid-template-columns: 1fr; }
+      .category-card.featured { grid-column: auto; }
+      .side-stack { grid-template-columns: 1fr; }
+      .assistant-row { grid-template-columns: 90px 1fr; gap: 12px; }
+      .assistant-row .mascot-svg { width: 95px; }
+      .speech-bubble { padding: 16px; }
+      .speech-bubble p { font-size: 14px; }
+      .intro-main, .intro-checklist, .question-card { padding: 22px; }
+      .option-list { grid-template-columns: 1fr; }
+      .option-btn { min-height: 51px; }
+      .action-row { flex-wrap: wrap; }
+      .action-row .left-note { width: 100%; margin: 0; }
+      .sentence-box { padding: 18px; }
+      .sentence { font-size: 20px; }
+      .checklist-card .checklist-body { grid-template-columns: repeat(4, 1fr); }
+      .check-step { flex-direction: column; text-align: center; gap: 7px; }
+      .check-step strong { font-size: 12px; }
+      .result-stats { gap: 7px; }
+      .result-stat { padding: 14px 5px; }
+      .result-stat strong { font-size: 23px; }
+      .chat-launcher { right: 14px; bottom: 14px; min-height: 49px; padding: 11px 16px; font-size: 13px; }
+      .chat-panel { right: 14px; bottom: 76px; width: calc(100vw - 28px); height: min(610px, calc(100vh - 96px)); border-radius: 20px; }
+      .chat-messages { padding: 14px 12px 8px; }
+      #reward-toast { max-width: calc(100% - 30px); white-space: normal; font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+
+    .support-choices { margin-top: 14px; padding: 14px; border: 1px solid #d5e6db; border-radius: 16px; background: #f4faf6; }
+    .support-choices p { margin: 0 0 10px; font-size: 14px; line-height: 1.6; color: var(--green); }
+    .support-choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .support-choice-btn { border: 1px solid #b7d5c2; background: #fff; border-radius: 999px; padding: 8px 12px; cursor: pointer; font-size: 13px; }
+    .support-choice-btn.ai { border-color: #efc2a8; background: var(--orange-light); }
+    .talk-backdrop { position: fixed; inset: 0; background: rgba(20, 40, 34, .38); z-index: 120; display: flex; align-items: flex-end; justify-content: center; padding: 16px; }
+    .talk-card { width: min(560px, 100%); max-height: min(78vh, 720px); background: #fff; border-radius: 22px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 70px rgba(15, 45, 36, .24); }
+    .talk-head { padding: 16px 18px 12px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .talk-head h2 { margin: 0; font-size: 18px; }
+    .talk-tag { display: inline-block; margin-top: 6px; font-size: 12px; color: var(--muted); }
+    .talk-close { border: 0; background: var(--mint-light); border-radius: 10px; padding: 6px 10px; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
+    .talk-context { padding: 10px 18px; background: var(--mint-light); font-size: 13px; line-height: 1.6; }
+    .talk-log { flex: 1; overflow: auto; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; background: #f7f7f2; }
+    .talk-msg { max-width: 92%; padding: 10px 12px; border-radius: 14px; white-space: pre-wrap; line-height: 1.65; font-size: 14px; }
+    .talk-msg.assistant { background: #fff; border: 1px solid var(--line); align-self: flex-start; }
+    .talk-msg.user { background: var(--green); color: #fff; align-self: flex-end; }
+    .talk-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 18px 0; }
+    .talk-quick button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 10px; cursor: pointer; font-size: 12px; }
+    .talk-form { display: flex; gap: 8px; padding: 12px 18px 16px; }
+    .talk-form input { flex: 1; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+    .talk-form button { border: 0; background: var(--green); color: #fff; border-radius: 12px; padding: 10px 14px; cursor: pointer; }
+    .talk-note { padding: 0 18px 14px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .teacher-ai { margin-top: 8px; }
+    .teacher-ai summary { cursor: pointer; color: var(--green); }
+    .teacher-ai label { display: block; margin-top: 8px; font-size: 12px; }
+    .teacher-ai input { width: 100%; margin-top: 4px; border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+
+
+    .listen-chip { display: inline-block; margin: 6px 0 0 8px; border: 0; background: transparent; color: var(--green); font-size: 12px; font-weight: 800; cursor: pointer; padding: 0; white-space: nowrap; }
+    .talk-msg.user .listen-chip { color: #fff; text-decoration: underline; }
+    .talk-msg .listen-chip { display: block; }
+    .screen-read-btn { border: 1px solid #cddbd3; background: #fff; color: var(--green); border-radius: 999px; padding: 8px 12px; cursor: pointer; font-weight: 800; font-size: 13px; }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-action="home" aria-label="返回學習主頁">
+      <span class="brand-mark" id="brand-icon"></span>
+      <span><span class="brand-name">語文自學樂園</span><span class="brand-sub">跟住步驟，自己做到</span></span>
+    </button>
+    <div class="top-actions">
+      <div class="star-pill" aria-label="累積星星"><span id="top-star-icon"></span><span id="star-count">0</span><span>星星</span></div>
+      <button class="screen-read-btn" data-action="read-screen" type="button">讀出畫面文字</button>
+      <button class="sound-btn" data-action="toggle-sound" id="sound-btn" aria-label="切換語音"></button>
+    </div>
+  </header>
+
+  <main id="main"></main>
+  <div class="footer-note">遇到困難唔緊要，提示係幫你諗方法，唔係直接畀答案。<br>每一次自己嘗試，都值得一個讚。</div>
+  <div id="modal-root"></div>
+  <div id="talk-root"></div>
+  <div id="reward-toast" role="status" aria-live="polite"></div>
+  <div id="confetti" aria-hidden="true"></div>
+  <button class="chat-launcher" id="chat-launcher" data-action="toggle-chat" aria-expanded="false" aria-controls="chat-panel">
+    <span id="chat-launcher-icon"></span><span>問小語</span>
+  </button>
+  <aside class="chat-panel hidden" id="chat-panel" aria-label="小語學習助手對話">
+    <div class="chat-header">
+      <span class="chat-avatar" id="chat-avatar-icon"></span>
+      <div class="chat-title"><h2>小語學習助手</h2><div class="chat-status">隨時陪你諗方法</div></div>
+      <button class="chat-close" data-action="close-chat" aria-label="關閉對話"><span id="chat-close-icon"></span></button>
+    </div>
+    <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <div class="chat-quick-wrap">
+      <div class="chat-quick-label">你可以咁樣問：</div>
+      <div class="chat-quick-list">
+        <button class="chat-quick" data-action="chat-quick" data-question="「不可或缺」係咩意思？">詞語意思</button>
+        <button class="chat-quick" data-action="chat-quick" data-question="「積極」可以點造句？">例句示範</button>
+        <button class="chat-quick" data-action="chat-quick" data-question="呢題點做？">呢題提示</button>
+        <button class="chat-quick" data-action="chat-quick" data-question="供字填充題點做？">四步方法</button>
+      </div>
+    </div>
+    <form class="chat-form" id="chat-form">
+      <input class="chat-input" id="chat-input" maxlength="120" autocomplete="off" placeholder="輸入詞語或問題……" aria-label="輸入你想問小語嘅問題">
+      <button class="chat-send" id="chat-send" type="button" aria-label="送出問題"><span id="chat-send-icon"></span></button>
+    </form>
+    <div class="chat-privacy">內置學習詞庫 · 對話只保留喺今次頁面</div>
+  </aside>
+
+  <script>
+    /* ===== 圖示及插畫 ===== */
+    const iconPaths = {
+      book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z"/>',
+      star: '<path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/>',
+      volume: '<path d="M11 5 6.5 9H3v6h3.5l4.5 4z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18 6a8 8 0 0 1 0 12"/>',
+      mute: '<path d="M11 5 6.5 9H3v6h3.5l4.5 4z"/><path d="m16 10 5 5m0-5-5 5"/>',
+      arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+      back: '<path d="M19 12H5m6 6-6-6 6-6"/>',
+      check: '<path d="m5 12 4.5 4.5L19 7"/>',
+      bulb: '<path d="M9 18h6m-5 3h4"/><path d="M8.2 14.5A7 7 0 1 1 15.8 14.5c-.8.6-.8 1.5-.8 1.5H9s0-.9-.8-1.5Z"/>',
+      pencil: '<path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z"/><path d="m13.8 7.8 3 3M4 20l1.5-4.5"/>',
+      search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+      chat: '<path d="M20 15a3 3 0 0 1-3 3H9l-5 3v-6a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
+      play: '<path d="m9 6 9 6-9 6z"/>',
+      refresh: '<path d="M20 7v5h-5"/><path d="M18.5 16a8 8 0 1 1 1.2-7L20 12"/>',
+      lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+      target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+      read: '<path d="M4 5a3 3 0 0 1 3-2h5v17H7a3 3 0 0 0-3 2z"/><path d="M20 5a3 3 0 0 0-3-2h-5v17h5a3 3 0 0 1 3 2z"/>',
+      close: '<path d="m6 6 12 12M18 6 6 18"/>',
+      send: '<path d="m21 3-8 18-3-7-7-3z"/><path d="m10 14 5-5"/>'
+    };
+    function icon(name, cls = '') {
+      return `<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.book}</svg>`;
+    }
+    function mascot() {
+      return `<svg class="mascot-svg" viewBox="0 0 250 235" role="img" aria-label="小語助手">
+        <ellipse cx="127" cy="215" rx="75" ry="10" fill="#174c43" opacity=".12"/>
+        <path d="M69 126C48 99 58 55 91 40c39-18 92-4 109 34 15 34 2 82-29 102-32 21-80 13-102-14-8-10-8-24 0-36Z" fill="#f9f2dc" stroke="#174c43" stroke-width="4"/>
+        <path d="m79 56-2-29 29 19m70 8 16-25 10 35" fill="#f9f2dc" stroke="#174c43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M89 147c14-22 57-24 76 0 12 16 10 43-4 57H99c-15-15-20-40-10-57Z" fill="#72a98e" stroke="#174c43" stroke-width="4"/>
+        <ellipse cx="99" cy="91" rx="24" ry="27" fill="#fff" stroke="#174c43" stroke-width="4"/>
+        <ellipse cx="153" cy="91" rx="24" ry="27" fill="#fff" stroke="#174c43" stroke-width="4"/>
+        <circle cx="104" cy="94" r="7" fill="#174c43"/><circle cx="148" cy="94" r="7" fill="#174c43"/>
+        <circle cx="107" cy="91" r="2" fill="#fff"/><circle cx="151" cy="91" r="2" fill="#fff"/>
+        <path d="m116 110 11-8 11 8-11 10Z" fill="#e9854f" stroke="#174c43" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M73 140c-20 5-29 25-18 37 8 9 24 0 34-13m91-25c18 1 29 16 23 29-5 11-20 8-34-2" fill="#f9f2dc" stroke="#174c43" stroke-width="4" stroke-linecap="round"/>
+        <path d="m181 153 25-44 10 6-25 44-14 9Z" fill="#f4c85a" stroke="#174c43" stroke-width="3" stroke-linejoin="round"/>
+        <path d="m206 109 5-9 5 15Z" fill="#f9f2dc" stroke="#174c43" stroke-width="3"/>
+        <path d="M104 202v10m52-10v10" stroke="#174c43" stroke-width="5" stroke-linecap="round"/>
+        <path d="M94 214h20m32 0h20" stroke="#e9854f" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="73" cy="113" r="7" fill="#edaa91" opacity=".7"/><circle cx="178" cy="113" r="7" fill="#edaa91" opacity=".7"/>
+      </svg>`;
+    }
+
+    /* ===== 題庫及狀態 ===== */
+    const supplySteps = [
+      { char: '讀', title: '讀題目', short: '了解句子講咩', desc: '將成句慢慢讀一次，理解句子意思。' },
+      { char: '找', title: '找關鍵字', short: '尋找答案線索', desc: '找出提示答案嘅重要詞語。' },
+      { char: '試', title: '試選詞語', short: '放入句子試讀', desc: '大膽試一試，睇下邊個詞語最通順。' },
+      { char: '做', title: '選定答案', short: '確認最有把握嘅答案', desc: '根據線索，肯定咗先好提交答案。' }
+    ];
+    let steps = supplySteps;
+    const supplyOptions = ['積極', '供應', '民生', '傳統', '唯一', '尋求', '崗位', '不可或缺', '挖掘', '維修', '優質', '息息相關'];
+    const supplyQuestions = [
+      { before: '小順是', after: '能在評估中取得滿分的同學。', options: supplyOptions, answer: '唯一', keyword: '取得滿分', tokens: ['小順', '是', '能', '評估', '取得滿分', '同學'], hint: '只有小順一個人取得滿分，邊個詞語表示獨一無二？', explain: '「唯一」表示只有一個，符合只有小順取得滿分嘅意思。' },
+      { before: '建築工人在', after: '隧道時，意外發現了一枚炸彈。', options: supplyOptions, answer: '挖掘', keyword: '隧道', tokens: ['建築工人', '在', '隧道', '意外', '發現', '炸彈'], hint: '建築工人會用工具鑿取泥土，建造隧道，呢個動作係咩？', explain: '「挖掘」即係鑿取、挖開泥土，可以同「隧道」搭配。' },
+      { before: '這個品牌歷史悠久，深受消費者愛戴，稱得上是', after: '的保證。', options: supplyOptions, answer: '優質', keyword: '保證', tokens: ['品牌', '歷史悠久', '消費者', '愛戴', '保證'], hint: '品牌受到愛戴，代表佢嘅品質點呢？', explain: '「優質」即係品質精良，可以形容品牌係品質保證。' },
+      { before: '金錢雖不是萬能，但卻是生活中', after: '的東西。', options: supplyOptions, answer: '不可或缺', keyword: '但卻', tokens: ['金錢', '不是萬能', '但卻', '生活中', '東西'], hint: '「但卻」表示轉折：金錢雖然不是萬能，卻係不可缺少。', explain: '「不可或缺」即係必須、不可缺少，符合句子嘅轉折意思。' },
+      { before: '由於要進行例行', after: '，大廈的升降機暫停使用。', options: supplyOptions, answer: '維修', keyword: '升降機暫停使用', tokens: ['由於', '例行', '大廈', '升降機暫停使用'], hint: '工作人員會定期維護同修理升降機，呢項工作叫咩？', explain: '「維修」即係維護與修理，例行維修時升降機會暫停使用。' },
+      { before: '風紀在當值時必須緊守', after: '。', options: supplyOptions, answer: '崗位', keyword: '風紀當值', tokens: ['風紀當值', '必須', '緊守'], hint: '「緊守」後面通常會接一個職位或負責嘅位置。', explain: '「崗位」即係職位，風紀當值時要緊守自己嘅崗位。' },
+      { before: '游泳教練時常提醒我們要', after: '練習，不可輕易放棄。', options: supplyOptions, answer: '積極', keyword: '不可輕易放棄', tokens: ['游泳教練', '提醒', '練習', '不可輕易放棄'], hint: '主動努力、力圖進取，唔輕易放棄，係邊個詞語？', explain: '「積極」即係主動力圖進取，符合努力練習、唔放棄嘅意思。' },
+      { before: '近日物價高漲，對', after: '的影響越來越大。', options: supplyOptions, answer: '民生', keyword: '物價高漲', tokens: ['近日', '物價高漲', '影響', '越來越大'], hint: '物價同人民嘅生活、生計有咩關係呢？', explain: '「民生」即係人民嘅生計，物價高漲會影響市民生活。' },
+      { before: '快餐店每天都會', after: '一些特價套餐供顧客享用。', options: supplyOptions, answer: '供應', keyword: '特價套餐', tokens: ['快餐店', '每天', '特價套餐', '顧客', '享用'], hint: '快餐店會供給食物同套餐畀顧客，應該用邊個動詞？', explain: '「供應」即係供給，快餐店供應套餐畀顧客享用。' },
+      { before: '端午節和中秋節都是中國的', after: '節日。', options: supplyOptions, answer: '傳統', keyword: '端午節和中秋節', tokens: ['端午節和中秋節', '都是', '中國', '節日'], hint: '端午節同中秋節都係世代相傳嘅節日。', explain: '「傳統」指世代相傳嘅風俗習慣，所以係傳統節日。' },
+      { before: '遇到不能解決的問題時，我們可向老師', after: '協助。', options: supplyOptions, answer: '尋求', keyword: '老師協助', tokens: ['不能解決', '問題', '老師協助'], hint: '搵老師幫忙，即係找尋、探求協助，應該用邊個動詞？', explain: '「尋求」即係找尋探求，「尋求協助」係合適搭配。' },
+      { before: '《財政預算案》和香港市民的生活', after: '。', options: supplyOptions, answer: '息息相關', keyword: '香港市民的生活', tokens: ['財政預算案', '和', '香港市民的生活'], hint: '財政預算同市民生活關係密切，邊個四字詞可以表示？', explain: '「息息相關」比喻彼此關係密切，符合句子意思。' }
+    ];
+    const practiceSets = { '供字填充題': supplyQuestions };
+    let questions = supplyQuestions;
+    const categories = {
+      '重組句子': { icon: 'layers', steps: ['讀：讀懂各個字詞', '找：找出主語和動詞', '排：排列完整句子', '對：朗讀並核對'], skill: '先找「邊個／咩嘢」做主語，再搵動詞，最後排列其他詞語，讀一次檢查意思。' },
+      '仿作句子': { icon: 'pencil', steps: ['讀：讀懂情境', '辨：辨別指定語氣', '選：選合適句式', '寫：寫句並檢查'], skill: '根據情境同指定語氣，運用請求、勸告、禁止或命令嘅祈使句，句末通常用感嘆號。' },
+      '造句': { icon: 'chat', steps: ['明：明白詞語意思', '想：想一個生活情境', '寫：寫出完整句子', '讀：朗讀並檢查'], skill: '先理解詞語意思，再諗人物同事情，寫完整句子，最後讀一次檢查意思。' },
+      '祈使句': { icon: 'target', steps: ['讀：讀完整句子', '找：找語氣和關鍵詞', '辨：辨別說話目的', '做：選定語氣類別'], skill: '留意「請、吧、不可、嚴禁、必須」等詞語，判斷句子係請求、勸告、禁止定命令。' },
+      '課文理解': { icon: 'book', steps: ['讀：先讀問題', '找：找相關段落', '圈：圈出關鍵句', '答：作答並核對'], skill: '帶住問題讀《香港的公用事業》，按電力、食水、燃料等段落搵關鍵句，再用完整句子作答。' },
+      '溫習默書': { icon: 'volume', steps: ['讀：讀熟教材詞語', '記：記住字形和意思', '寫：遮住詞語聽寫', '對：對照並訂正'], skill: '使用教材默書範圍，先讀熟字詞，再遮住聽寫，最後對照訂正。' }
+    };
+    const encouragement = '你好呀！我係小語。家課係你練習嘅好機會，先自己諗一諗，遇到困難先搵提示。跟住「讀、找、試、做」，你一定做得到！';
+    const state = {
+      view: 'home', qIndex: 0, step: 1, trial: null, final: null,
+      found: false, keywordError: false, answerError: false, answered: false,
+      completed: [false, false, false, false], helpLevel: 0,
+      stars: loadNumber('chinese-stars-self-study-v1'), sessionStars: 0, firstTry: 0,
+      mistakesThisQuestion: 0, sound: loadBoolean('chinese-sound', true), mini: null, doneQuestions: [], listenUnlocked: false,
+      practiceType: '供字填充題'
+    };
+    const wordBank = {
+      '公用事業': { meaning: '由政府經營，同社會公眾日常所需事物相關嘅事業。', example: '電力、食水和燃料供應都屬於公用事業。' },
+      '民生': { meaning: '人民嘅生計。', example: '物價高漲對民生的影響越來越大。' },
+      '必需品': { meaning: '生活上不可缺少嘅物品。', example: '食水是我們日常生活中的必需品。' },
+      '範圍': { meaning: '界限。', example: '香港電燈的服務範圍覆蓋整個香港島。' },
+      '熱線': { meaning: '為特定目的而設立嘅電話線路。', example: '食水供應出現問題時，可致電水務署的服務熱線。' },
+      '崗位': { meaning: '職位。', example: '公用事業的服務人員會繼續堅守崗位。' },
+      '供應': { meaning: '供給。', example: '快餐店每天都會供應特價套餐。', synonyms: '供給' },
+      '覆蓋': { meaning: '掩覆遮蓋，亦可指服務範圍包括某個地區。', example: '港燈的服務範圍覆蓋整個香港島。' },
+      '提供': { meaning: '以錢財、物品或服務供人需要。', example: '公用事業為市民提供優質、方便和全面的服務。', synonyms: '供應' },
+      '挖掘': { meaning: '鑿取、挖開。', example: '建築工人在挖掘隧道。' },
+      '鋪設': { meaning: '鋪陳設置。', example: '水務署負責輸水管的鋪設和維修。' },
+      '維修': { meaning: '維護與修理。', example: '大廈的升降機正在進行例行維修。' },
+      '尋求': { meaning: '找尋探求。', example: '遇到不能解決的問題時，可向老師尋求協助。' },
+      '堅守': { meaning: '堅固防守，不輕易放棄。', example: '服務人員會繼續堅守崗位。' },
+      '傳統': { meaning: '世代相傳，有傳承延續性質嘅社會因素，例如風俗、習慣和思想。', example: '端午節和中秋節都是中國的傳統節日。', antonyms: '現代' },
+      '積極': { meaning: '主動力圖進取。', example: '我是一個積極學習的好學生。', antonyms: '消極' },
+      '唯一': { meaning: '獨一無二。', example: '香港煤氣是香港唯一的煤氣供應商。', antonyms: '眾多' },
+      '優質': { meaning: '品質精良。', example: '公用事業為市民提供優質的服務。', antonyms: '劣質' },
+      '全面': { meaning: '涵蓋全體嘅各個層面。', example: '這些公司提供方便和全面的服務。', antonyms: '片面' },
+      '息息相關': { meaning: '比喻彼此關係密切或契合無間。', example: '香港的公用事業都和民生息息相關。', synonyms: '密切相關' },
+      '不可或缺': { meaning: '必須、不可缺少。', example: '手提電話是現代人不可或缺的必需品。', synonyms: '必不可少' },
+      '一向': { meaning: '表示一直以來嘅習慣動作或行為。', example: '媽媽一向都會自備購物袋。', synonyms: '一直' },
+      '已經': { meaning: '表示動作或行為完成了。', example: '媽媽已經把晚餐弄好。' },
+      '剛剛': { meaning: '表示動作喺說話嗰刻或不久前完成。', example: '我剛剛收到表姊的來信。', synonyms: '剛才' },
+      '將會': { meaning: '表示未來嘅動作或行為。', example: '下學年我們將會升讀高中。', antonyms: '曾經' },
+      '忽然': { meaning: '表示突然發生、意料不及嘅行為或動作。', example: '天氣原來很好，忽然卻下起大雨。', synonyms: '突然' },
+      '立刻': { meaning: '表示緊接說話或另一個行為發生。', example: '鐘聲一響，我們立刻排隊。', synonyms: '立即' },
+      '偶爾': { meaning: '表示不定時、間中出現嘅動作或行為。', example: '我偶爾也會到郊外遊玩。', synonyms: '間中', antonyms: '經常' },
+      '祈使句': { meaning: '表示請求、勸告、禁止或命令等意思嘅句子，通常比較直接，句末常用感嘆號。', example: '請繼續努力吧！' },
+      '說明文': { meaning: '解釋事物特點或解說事理嘅文章，通常客觀、一段一重點，文字簡潔清楚。', example: '《香港的公用事業》是一篇說明事物的說明文。' },
+      '寒冷': { meaning: '天氣非常冷。', example: '寒冷的冬天，弟弟穿上了厚厚的外套。', synonyms: '嚴寒', antonyms: '炎熱' },
+      '炎熱': { meaning: '天氣非常熱。', example: '炎熱的夏天，大家都喜歡到海灘游泳。', synonyms: '酷熱', antonyms: '寒冷' },
+      '明亮': { meaning: '光線充足，看上去很光亮。', example: '陽光照進課室，令房間十分明亮。', synonyms: '光亮', antonyms: '昏暗' },
+      '熱鬧': { meaning: '人多、聲音多，氣氛歡樂而活躍。', example: '節日的市集人來人往，非常熱鬧。', antonyms: '冷清' },
+      '寧靜': { meaning: '環境安靜，沒有嘈雜的聲音。', example: '清晨的公園十分寧靜，適合散步。', synonyms: '安靜', antonyms: '嘈雜' },
+      '匆忙': { meaning: '做事急促，沒有充足時間。', example: '他快要遲到了，所以匆忙地跑出門。', synonyms: '急促', antonyms: '從容' },
+      '失望': { meaning: '希望沒有實現，因而感到不開心。', example: '比賽取消了，同學們都感到很失望。', antonyms: '滿意' },
+      '粗心': { meaning: '做事不細心，容易忽略細節。', example: '他因為粗心，忘記在功課上寫名字。', synonyms: '大意', antonyms: '細心' },
+      '細心': { meaning: '做事認真，留意每一個細節。', example: '小敏細心檢查功課，改正了錯別字。', synonyms: '用心', antonyms: '粗心' },
+      '污濁': { meaning: '不乾淨，混有泥沙或雜質。', example: '大雨過後，河水變得污濁。', synonyms: '混濁', antonyms: '清澈' },
+      '沉悶': { meaning: '乏味，令人提不起興趣。', example: '這本書的情節生動，一點也不沉悶。', synonyms: '乏味', antonyms: '有趣' },
+      '清新': { meaning: '清爽、潔淨，令人感覺舒服。', example: '雨後的空氣格外清新。', synonyms: '清爽', antonyms: '污濁' },
+      '難過': { meaning: '心裏悲傷或不舒服。', example: '聽到這個消息，她難過得流下眼淚。', synonyms: '傷心', antonyms: '開心' },
+      '滿足': { meaning: '願望得到實現，感到心滿意足。', example: '哥哥解開難題後，露出滿足的笑容。', antonyms: '不滿' },
+      '憤怒': { meaning: '非常生氣。', example: '他看見有人欺負小動物，感到十分憤怒。', synonyms: '震怒', antonyms: '平靜' },
+      '專心': { meaning: '集中精神做一件事，不分心。', example: '妹妹在圖書館專心閱讀課外書。', synonyms: '凝神', antonyms: '分心' },
+      '勇敢': { meaning: '不怕困難或危險，敢於面對挑戰。', example: '勇敢的消防員走進火場救人。', synonyms: '英勇', antonyms: '怯懦' },
+      '整齊': { meaning: '排列有秩序，不凌亂。', example: '我把書本整齊地放在書架上。', synonyms: '齊整', antonyms: '凌亂' },
+      '安靜': { meaning: '沒有聲音，不吵鬧。', example: '上課時，同學們安靜地聽老師講解。', synonyms: '寧靜', antonyms: '嘈雜' },
+      '仔細': { meaning: '認真、週詳，不馬虎。', example: '交卷前，我仔細檢查了所有答案。', synonyms: '細心', antonyms: '馬虎' },
+      '稱讚': { meaning: '用說話表揚別人的優點或良好行為。', example: '老師稱讚小明樂於助人。', synonyms: '讚賞', antonyms: '責備' },
+      '愛護': { meaning: '珍惜並好好保護。', example: '我們應該愛護公物和自然環境。', antonyms: '破壞' },
+      '回收': { meaning: '把用過的物品收集起來，再加工利用。', example: '嘉嘉把膠樽放進回收箱。', synonyms: '循環再用' }
+    };
+
+    const keywordGuides = {
+      '取得滿分': { meaning: '「取得滿分」即係喺評估或考試中，拿到最高的分數。', reason: '「取得」是得到，「滿分」是最高的分數。句子說小順能在評估中取得滿分，就是說明他在評估裏拿到最高分數。' },
+      '隧道': { meaning: '隧道是在地下或山裏開出來，讓人或車輛通過的通道。', reason: '句子說建築工人在隧道時意外發現炸彈，說明他們正在隧道裏工作。' },
+      '保證': { meaning: '保證是使人相信某件事可靠、可以放心。「……的保證」是說有可以令人信任的憑據。', reason: '前句說這個品牌歷史悠久，深受消費者愛戴，所以後面是在說這個品牌值得信任。' },
+      '但卻': { meaning: '「但卻」表示轉折，意思是雖然前面這樣說，後面卻轉到另一面。', reason: '句子先說「金錢雖不是萬能」，「雖」已經提出一方面，「但卻」再把意思轉到另一方面。' },
+      '升降機暫停使用': { meaning: '「升降機暫停使用」是升降機暫時停止，暫時不能坐。', reason: '句子開頭有「由於要進行例行……」，說明升降機暫停，是因為有一項定期進行的工作。' },
+      '風紀當值': { meaning: '「風紀當值」是風紀正在輪值，負責當時的職務。', reason: '句子說風紀在當值時必須緊守，表示他正在執行職務，要守住自己負責的位置。' },
+      '不可輕易放棄': { meaning: '「不可輕易放棄」是不可以隨便放棄，要繼續堅持。', reason: '前面游泳教練提醒要練習，後面又說不可輕易放棄，都是在說要努力，不要停下來。' },
+      '物價高漲': { meaning: '「物價高漲」是貨物的價錢升得很高。', reason: '句子說近日物價高漲，對後面的事情影響越來越大，關鍵字是在說價錢上升。' },
+      '特價套餐': { meaning: '「特價套餐」是價錢比平時便宜的套餐。', reason: '句子說快餐店每天都會把一些特價套餐給顧客享用，關鍵字是店舖提供的食物。' },
+      '端午節和中秋節': { meaning: '端午節和中秋節是兩個中國節日。', reason: '句子說它們「都是中國的……節日」，關鍵字指出的是這兩個節日本身。' },
+      '老師協助': { meaning: '「老師協助」是老師給予幫忙。', reason: '句子說遇到不能解決的問題時，我們可向老師……協助，表示去找老師幫忙。' },
+      '香港市民的生活': { meaning: '「香港市民的生活」是香港市民日常的生活情況。', reason: '句子把《財政預算案》和香港市民的生活放在一起，是在說兩者之間的關係。' },
+    };
+
+    const chatState = {
+      open: false, busy: false, nextId: 2,
+      messages: [{ id: 1, role: 'assistant', text: '你好呀！我係小語。你可以問我詞語意思、例句、近義詞或反義詞，亦可以問做題方法。\n\n試下由下面揀一條問題開始！' }]
+    };
+    function loadNumber(key) { try { return Number(localStorage.getItem(key)) || 0; } catch (e) { return 0; } }
+    function loadBoolean(key, fallback) { try { const v = localStorage.getItem(key); return v === null ? fallback : v === 'true'; } catch (e) { return fallback; } }
+    function saveState() { try { localStorage.setItem('chinese-stars-self-study-v1', String(state.stars)); localStorage.setItem('chinese-sound', String(state.sound)); } catch (e) {} }
+    function esc(text) { return String(text).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c])); }
+    function sentenceHTML(q, fill = '') {
+      const blank = `<span class="blank ${fill ? 'filled' : ''}">${fill ? esc(fill) : '&nbsp;'}</span>`;
+      return `<div class="sentence">${esc(q.before)}${blank}${esc(q.after)}</div>`;
+    }
+
+    /* ===== 粵語語音 ===== */
+    function speak(text, force = false) {
+      if (!state.sound && !force) { showToast('語音已關閉，可以按右上角開返。'); return; }
+      if (!('speechSynthesis' in window)) { showToast('呢個瀏覽器暫時唔支援語音，可以跟住文字完成。'); return; }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'zh-HK';
+      utterance.rate = .88;
+      utterance.pitch = 1.08;
+      const voices = window.speechSynthesis.getVoices();
+      const hkVoice = voices.find(v => /zh[-_]HK|yue/i.test(v.lang));
+      if (hkVoice) utterance.voice = hkVoice;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    /* ===== 畫面渲染 ===== */
+    const main = document.getElementById('main');
+    function updateHeader() {
+      document.getElementById('star-count').textContent = state.stars;
+      document.getElementById('sound-btn').innerHTML = `${icon(state.sound ? 'volume' : 'mute')}<span class="sound-label">語音${state.sound ? '開' : '關'}</span>`;
+      document.getElementById('sound-btn').setAttribute('aria-pressed', String(state.sound));
+    }
+    function render() {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (state.view === 'home') renderHome();
+      if (state.view === 'intro') renderIntro();
+      if (state.view === 'practice') renderPractice();
+      if (state.view === 'result') renderResult();
+      updateHeader();
+      addListenButtons(document.getElementById('main'));
+    }
+    function renderHome() {
+      main.innerHTML = `
+        <div class="home-layout">
+          <div>
+            <section class="home-hero">
+              <div class="hero-copy">
+                <div class="eyebrow">《香港的公用事業》教材同步 · 自己做家課</div>
+                <h1>跟住小語，<br>自己做完家課！</h1>
+                <p>唔使急，慢慢諗。「讀、找、試、做」四個步驟，陪你將難題變成小成就。</p>
+                <button class="primary-btn orange" data-action="choose-fill">開始今日練習 ${icon('arrow')}</button>
+              </div>
+              <div class="hero-mascot"><div class="mini-note">我諗到啦！</div>${mascot()}</div>
+            </section>
+            <section class="category-section">
+              <div class="section-heading-row"><div><h2 class="section-title">今日想練習咩？</h2><p class="section-sub">揀一個類別，用自己嘅節奏開始。</p></div><span class="tiny-label">詞語運用</span></div>
+              <div class="category-grid">
+                <div class="category-card featured">
+                  <div class="category-top"><span class="category-icon">${icon('pencil')}</span><div><div class="category-title">詞語運用</div><div class="tiny-label">學識詞語，靈活運用</div></div></div>
+                  <div class="subcategory-row">
+                    <button class="subcategory active" data-action="choose-fill">供字填充題 <span class="new-badge">教材12題</span></button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <aside class="side-stack">
+            <section class="card progress-card">
+              <h3>我嘅小成就</h3>
+              <div class="big-star-number">${icon('star')}<strong>${state.stars}</strong><span>顆累積星星</span></div>
+              <p class="progress-message">每完成一個做題步驟，都可以得到一顆星星。努力嘅過程同答案一樣重要！</p>
+            </section>
+            <section class="card method-card">
+              <h3>小語嘅做題錦囊</h3>
+              <div class="mini-method">${steps.map(s => `<div class="mini-method-item"><b>${s.char}</b><span>${s.title}<br>${s.short}</span></div>`).join('')}</div>
+            </section>
+            <div class="encourage-note"><strong>小語話你知：</strong><br>唔識唔代表你差，只係代表你仲搵緊方法。先自己試，再睇提示啦！</div>
+          </aside>
+        </div>`;
+    }
+    function renderIntro() {
+      const isAdverb = state.practiceType === '時間副詞';
+      const groupName = '詞語運用';
+      main.innerHTML = `
+        <div class="breadcrumb"><button data-action="home">學習主頁</button><span>／</span><span>${groupName}</span><span>／</span><strong>${state.practiceType}</strong></div>
+        <div class="intro-layout">
+          <section class="card intro-main">
+            <div class="intro-heading"><span class="category-icon">${icon(isAdverb ? 'clock' : 'search')}</span><div><h1>${state.practiceType}</h1><p>${groupName} · 教材同步，搵線索，揀答案</p></div></div>
+            <div class="assistant-row">
+              <div>${mascot()}</div>
+              <div class="speech-bubble"><div class="assistant-name">小語助手</div><p>${encouragement}</p><button class="listen-link" data-action="speak-encouragement">${icon('volume')} 聽小語講多一次</button></div>
+            </div>
+            <div class="practice-meta"><span class="meta-chip">${icon('layers')} ${questions.length} 題教材練習</span><span class="meta-chip">${icon('clock')} 約 ${questions.length} 分鐘</span><span class="meta-chip">${icon('star')} 每步都有星星</span></div>
+            <div class="intro-actions"><button class="primary-btn orange" data-action="start">準備好，開始做題 ${icon('play')}</button><span class="start-note">開始後，記得跟住右邊嘅檢查表。</span></div>
+          </section>
+          <aside class="card intro-checklist">
+            <h2>做題檢查表</h2><p>每完成一步先好去下一步，唔使急，諗清楚最重要。</p>
+            ${steps.map((s, i) => `<div class="intro-step"><span class="step-character">${s.char}</span><div><strong>${i + 1}. ${s.title}</strong><p>${s.desc}</p></div></div>`).join('')}
+          </aside>
+        </div>`;
+    }
+    function renderPractice() {
+      const q = questions[state.qIndex];
+      main.innerHTML = `
+        <div class="practice-top">
+          <button class="back-btn" data-action="leave-practice">${icon('back')} 暫停並返回</button>
+          <div><div class="question-progress-text">${state.practiceType} · 第 ${state.qIndex + 1} 題，共 ${questions.length} 題</div><div class="question-picker" role="group" aria-label="選擇題目"><span class="pick-label">揀題目</span>${questions.map((_, i) => `<button type="button" class="question-pick ${i === state.qIndex ? 'current' : ''} ${state.doneQuestions.includes(i) ? 'done' : ''}" data-action="pick-question" data-index="${i}" aria-label="第 ${i + 1} 題" aria-current="${i === state.qIndex ? 'true' : 'false'}">${i + 1}</button>`).join('')}</div></div>
+        </div>
+        <div class="practice-layout">
+          <section class="card question-card">${renderStepContent(q)}</section>
+          <aside class="card checklist-card">
+            <div class="checklist-head"><h2>做題檢查表</h2><span>完成一步，攞一粒星</span></div>
+            <div class="checklist-body">${steps.map((s, i) => {
+              const n = i + 1;
+              const cls = state.completed[i] ? 'done' : n === state.step ? 'current' : '';
+              return `<div class="check-step ${cls}"><span class="check-circle">${state.completed[i] ? icon('check') : s.char}</span><div><strong>${s.title}</strong><small>${s.short}</small></div></div>`;
+            }).join('')}</div>
+            <div class="helper-box">
+              <button class="helper-btn" data-action="hint">${icon('bulb')} ${state.helpLevel === 0 ? '唔識做？我需要提示' : state.helpLevel === 1 && state.step > 1 ? '再提示多少少' : '提示已打開'}</button>
+              <p class="helper-caption">先自己諗，真係需要先好按。</p>
+              ${renderHint(q)}
+            </div>
+          </aside>
+        </div>`;
+    }
+    function renderStepContent(q) {
+      const isAdverb = state.practiceType === '時間副詞';
+      if (state.step === 1) return `
+        <div class="question-label"><span class="question-type">${icon('read')} ${state.practiceType}</span><span class="step-count">第 1 步，共 4 步</span></div>
+        <div class="instruction"><span class="instruction-number">讀</span><div><h1>先讀一讀題目</h1><p>將成句慢慢讀一次，諗下句子講緊咩。</p></div></div>
+        <div class="sentence-box">${sentenceHTML(q)}<div class="sentence-tools"><span class="sentence-tip">空格暫時唔使填，先理解成句。</span>${state.listenUnlocked ? `<button type="button" class="small-listen" data-action="read-question">${icon('volume')} 讀畀我聽</button>` : `<span class="retry-read"><span class="retry-read-ask">你還要試多一次自己讀嗎？</span><button type="button" class="small-listen" data-action="retry-own-read">我再自己讀一次</button></span>`}</div></div>
+        <div class="action-row"><span class="left-note">讀完之後，先好去下一步。</span><button class="primary-btn" data-action="complete-step">我讀完題目啦 ${icon('arrow')}</button></div>`;
+      if (state.step === 2) return `
+        <div class="question-label"><span class="question-type">${icon('read')} ${state.practiceType}</span><span class="step-count">第 2 步，共 4 步</span></div>
+        <div class="instruction"><span class="instruction-number">找</span><div><h1>${isAdverb ? '找出句子嘅時間線索' : '找出句子嘅關鍵字'}</h1><p>${isAdverb ? '邊個詞語提示你，動作發生嘅時間？' : '邊個詞語提示你，空格應該填咩意思？'}</p></div></div>
+        <div class="sentence-box">${sentenceHTML(q)}</div>
+        <div class="keyword-prompt">撳一撳你認為最重要嘅線索：</div>
+        <div class="keyword-list">${q.tokens.map(t => `<button class="keyword-btn ${state.found && t === q.keyword ? 'correct' : state.keywordError && t === state.selectedWrong ? 'wrong' : ''}" data-action="keyword" data-word="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+        ${state.found ? `<div class="inline-feedback success">${icon('check')}<span>搵到啦！<strong>「${q.keyword}」</strong>就係重要線索，佢提示咗空格嘅意思。</span></div>` : state.keywordError ? `<div class="inline-feedback error">${icon('search')}<span>再諗多一步：邊個詞語同空格嘅意思最有關係呢？你可以再試。</span></div>` : ''}
+        <div class="action-row"><span class="left-note">搵唔到都唔緊要，可以用右邊嘅小提示。</span><button class="primary-btn" data-action="complete-step" ${state.found ? '' : 'disabled'}>我搵到關鍵字啦 ${icon('arrow')}</button></div>`;
+      if (state.step === 3) return `
+        <div class="question-label"><span class="question-type">${icon('read')} ${state.practiceType}</span><span class="step-count">第 3 步，共 4 步</span></div>
+        <div class="instruction"><span class="instruction-number">試</span><div><h1>${isAdverb ? '試放一個時間副詞' : '試揀一個詞語'}</h1><p>將${isAdverb ? '副詞' : '詞語'}放入空格，再讀一次，睇下${isAdverb ? '時間啱唔啱' : '通唔通順'}。</p></div></div>
+        <div class="sentence-box">${sentenceHTML(q, state.trial || '')}<div class="sentence-tools"><span class="sentence-tip">呢一步只係試選，之後可以更改。</span><button class="small-listen" data-action="read-question">${icon('volume')} 試讀句子</button></div></div>
+        <div class="keyword-prompt">揀一個${isAdverb ? '時間副詞' : '詞語'}試試：</div>
+        <div class="option-list">${q.options.map(o => `<button class="option-btn ${state.trial === o ? 'selected' : ''}" data-action="trial" data-word="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+        ${state.trial ? `<div class="try-preview"><div class="try-preview-label">而家試讀一次：意思通順嗎？</div><div class="sentence">${esc(q.before)}<strong>「${esc(state.trial)}」</strong>${esc(q.after)}</div></div>` : ''}
+        <div class="action-row"><span class="left-note">記住關鍵字「${q.keyword}」，會幫到你。</span><button class="primary-btn" data-action="complete-step" ${state.trial ? '' : 'disabled'}>我試好，去選答案 ${icon('arrow')}</button></div>`;
+      if (state.answered) return `
+        <div class="question-label"><span class="question-type">${icon('read')} ${state.practiceType}</span><span class="step-count">全部步驟完成</span></div>
+        <div class="final-success"><div class="success-seal">${icon('check')}</div><h2>答啱啦，你做到！</h2><p>你有跟住步驟搵線索、試詞語，<br>呢個答案係你自己諗出嚟㗎。</p><div class="answer-explain"><strong>點解係「${q.answer}」？</strong><br>${q.explain}</div></div>
+        <div class="action-row"><span class="left-note">四個步驟都完成啦！</span><button class="primary-btn orange" data-action="next-question">${state.doneQuestions.length >= questions.length ? '睇今次成績' : '下一題'} ${icon('arrow')}</button></div>`;
+      return `
+        <div class="question-label"><span class="question-type">${icon('read')} ${state.practiceType}</span><span class="step-count">第 4 步，共 4 步</span></div>
+        <div class="instruction"><span class="instruction-number">做</span><div><h1>選定你嘅答案</h1><p>根據線索同剛才嘅試讀，確認最合適嘅${isAdverb ? '時間副詞' : '詞語'}。</p></div></div>
+        <div class="sentence-box">${sentenceHTML(q, state.final || '')}</div>
+        <div class="keyword-prompt">今次肯定咗先好提交：</div>
+        <div class="option-list">${q.options.map(o => `<button class="option-btn ${state.final === o ? 'selected' : ''} ${state.answerError && state.final === o ? 'wrong' : ''}" data-action="final" data-word="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+        ${state.answerError ? `<div class="inline-feedback error">${icon('bulb')}<span>差少少！再用<strong>「${q.keyword}」</strong>諗一諗。${q.hint}</span></div>${supportChoiceHTML()}` : ''}
+        <div class="action-row"><span class="left-note">答錯唔緊要，可以再諗、再試。</span><button class="primary-btn orange" data-action="check-answer" ${state.final ? '' : 'disabled'}>提交答案 ${icon('check')}</button></div>`;
+    }
+    function renderHint(q) {
+      if (!state.helpLevel) return '';
+      if (state.step === 1) return `<div class="hint-card"><strong>小提示</strong><p>唔使急，先望住句子慢慢讀。${state.listenUnlocked ? '如果仍然需要，可以按「讀畀我聽」，邊聽邊諗。' : '先再自己讀一次，之後先會出現「讀畀我聽」。'}</p></div>`;
+      return `<div class="hint-card"><strong>小語嚟幫你</strong><p>呢題嘅關鍵字係 <span class="hint-keyword">${q.keyword}</span>。</p>${state.helpLevel > 1 ? `<p><strong>再多少少提示：</strong>${q.hint}</p>` : '<p>諗下呢個關鍵字，同邊個詞語最有關係？</p>'}</div>`;
+    }
+    function renderResult() {
+      main.innerHTML = `
+        <section class="card result-card">
+          <div class="result-badge">${mascot()}</div>
+          <h1>完成今次練習！</h1>
+          <p>你完成咗全部 ${questions.length} 題${state.practiceType}，更加跟足「${steps.map(s => s.char).join('、')}」四個步驟。小語好欣賞你嘅堅持！</p>
+          <div class="result-stats"><div class="result-stat"><strong>${questions.length}</strong><span>完成題目</span></div><div class="result-stat"><strong>${state.sessionStars}</strong><span>今次得到星星</span></div><div class="result-stat"><strong>${state.firstTry}</strong><span>一次答啱</span></div></div>
+          <div class="result-actions"><button class="secondary-btn" data-action="home">返回學習主頁</button><button class="primary-btn orange" data-action="restart">再練習一次 ${icon('refresh')}</button></div>
+          <div class="result-encourage">記住：方法學識咗，就係你自己嘅本領！</div>
+        </section>`;
+    }
+
+    /* ===== 小語學習助手對話 ===== */
+    function renderChat() {
+      const panel = document.getElementById('chat-panel');
+      const log = document.getElementById('chat-messages');
+      panel.classList.toggle('hidden', !chatState.open);
+      document.getElementById('chat-launcher').setAttribute('aria-expanded', String(chatState.open));
+      log.innerHTML = chatState.messages.map(m => `
+        <div class="chat-message ${m.role}">
+          <div class="chat-bubble">${esc(m.text)}${m.role === 'assistant' ? `<br><button class="chat-speak" data-action="chat-speak" data-id="${m.id}" aria-label="朗讀小語回應">${icon('volume')} 聽回應</button>` : ''}</div>
+        </div>`).join('') + (chatState.busy ? '<div class="chat-message assistant"><div class="chat-typing" aria-label="小語正在回應"><i></i><i></i><i></i></div></div>' : '');
+      document.querySelectorAll('.chat-quick').forEach(b => { b.disabled = chatState.busy; });
+      document.getElementById('chat-send').disabled = chatState.busy;
+      requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });
+    }
+    function toggleChat(force) {
+      chatState.open = typeof force === 'boolean' ? force : !chatState.open;
+      renderChat();
+      if (chatState.open) setTimeout(() => document.getElementById('chat-input').focus(), 80);
+    }
+    function sendChatMessage(raw) {
+      const text = String(raw || '').trim().slice(0, 120);
+      if (!text || chatState.busy) return;
+      chatState.messages.push({ id: chatState.nextId++, role: 'user', text });
+      chatState.busy = true;
+      document.getElementById('chat-input').value = '';
+      renderChat();
+      setTimeout(() => {
+        chatState.messages.push({ id: chatState.nextId++, role: 'assistant', text: generateAssistantReply(text) });
+        chatState.busy = false;
+        renderChat();
+      }, 450);
+    }
+    function generateAssistantReply(raw) {
+      const text = raw.replace(/\s+/g, '');
+      if (/呢題|今題|題目點做|答案係咩|畀答案|俾答案/.test(text)) {
+        if (state.mini) {
+          const hint = getMiniHint(state.mini);
+          return /答案|畀|俾/.test(text)
+            ? `我諗你自己一定諗到，所以唔直接揭答案啦！\n\n${hint}`
+            : `${state.mini.category}技巧：${categories[state.mini.category].skill}\n\n小提示：${hint}`;
+        }
+        if (state.view !== 'practice') return '你而家未開始做題。可以先揀一個練習，開始後再問我「呢題點做？」，我就會按照你正在做嘅步驟提示你。';
+        const q = questions[state.qIndex];
+        const isAdverb = state.practiceType === '時間副詞';
+        if (/答案|畀|俾/.test(text)) return `我諗你自己一定諗到，所以唔直接揭答案啦！\n\n呢題嘅關鍵字係「${q.keyword}」。${q.hint}`;
+        if (/關鍵字/.test(text)) return `呢題嘅關鍵字係「${q.keyword}」。諗下呢個詞語同空格嘅意思有咩關係。`;
+        const tips = [
+          '先將成句慢慢讀兩次，理解句子講緊咩；亦可以按「讀畀我聽」。',
+          `可以留意「${q.keyword}」。呢個線索提示咗${isAdverb ? '動作發生嘅時間' : '空格應該係咩意思'}。`,
+          `將${isAdverb ? '時間副詞' : '詞語'}逐個放入空格試讀，邊個${isAdverb ? '最符合時間' : '最通順'}？記住線索「${q.keyword}」。`,
+          `再用「${q.keyword}」核對一次。${q.hint}`
+        ];
+        return `而家係第 ${state.step} 步「${steps[state.step - 1].title}」。\n\n${tips[state.step - 1]}\n\n先自己試一次，我相信你得！`;
+      }
+      if (/供字填充題|填充題/.test(text)) return '做供字填充題可以跟住四步：\n① 讀：讀完整句子，明白意思。\n② 找：找出提示答案嘅關鍵字。\n③ 試：將詞語放入空格試讀。\n④ 做：核對線索，選定最合適嘅答案。';
+      if (/時間副詞/.test(text)) return '做時間副詞選填可以跟住四步：\n① 讀：讀完整句子。\n② 找：找出動作發生、持續或重複嘅時間線索。\n③ 試：將副詞放入空格試讀。\n④ 做：核對動作時間，選定答案。';
+      if (/重組/.test(text)) return '重組句子可以跟住四步：\n① 讀：讀清所有字詞。\n② 找：先找主語和動詞。\n③ 排：排列修飾語和其他成分。\n④ 讀：朗讀句子，核對標點和意思。';
+      if (/祈使句/.test(text)) return '辨別祈使句語氣時，先讀句子，再留意「請、吧、不可、嚴禁、必須」等詞語，想想說話者想請人幫忙、勸人、禁止，定係命令對方。';
+      if (/仿作/.test(text)) return '本課嘅仿作練習係根據情境寫祈使句：先讀情境，再辨別指定語氣，選用合適嘅詞語和句式，最後檢查內容及句末標點。';
+      if (/默書|默寫/.test(text)) return '溫習默書可以分四步：先讀熟詞語，再記住字形，然後遮住詞語聽寫，最後對照答案訂正。寫錯唔緊要，訂正會幫你記得更牢！';
+      if (/課文理解|閱讀理解/.test(text)) return '做《香港的公用事業》課文理解題時，先睇問題，再按「電力、食水、燃料、服務」等重點找相關段落，圈出關鍵句，最後核對答案。';
+
+      const matches = Object.keys(wordBank).filter(w => text.includes(w)).sort((a, b) => text.indexOf(a) - text.indexOf(b));
+      if (matches.length) {
+        if (matches.length > 1 && /意思|解釋/.test(text) && !/造句|例句|近義|同義|反義/.test(text)) {
+          return matches.slice(0, 3).map((w, i) => `${['①', '②', '③'][i]} ${w}：${wordBank[w].meaning}`).join('\n\n');
+        }
+        const word = matches[0];
+        const item = wordBank[word];
+        if (/近義|同義/.test(text)) return item.synonyms
+          ? `「${word}」嘅近義詞係「${item.synonyms}」。兩個詞語意思相近，但用法可能略有不同，要配合句子內容。`
+          : `我暫時未收錄「${word}」嘅近義詞。不過我可以話你知：${item.meaning}`;
+        if (/反義/.test(text)) return item.antonyms
+          ? `「${word}」嘅反義詞係「${item.antonyms}」。你可以將兩個詞語一齊記，意思會更清楚。`
+          : `我暫時未收錄「${word}」嘅反義詞。不過我可以話你知：${item.meaning}`;
+        if (/造句|例句|句子/.test(text)) return `「${word}」嘅意思係：${item.meaning}\n\n例句：${item.example}\n\n你可以再換一個人物或情境，試下造一句屬於自己嘅句子。`;
+        return `「${word}」嘅意思係：${item.meaning}\n\n例句：${item.example}`;
+      }
+      if (/造句/.test(text)) return '造句時，先明白詞語意思，再諗一個合適嘅人物同情境，最後讀一次，檢查句子意思完唔完整。你可以問我：「積極可以點造句？」';
+      if (/你好|早晨|哈囉/.test(text)) return '你好呀！我係小語。你可以話我知想查邊個教材詞語，或者問我做題方法。';
+      if (/多謝|唔該|謝謝/.test(text)) return '唔使客氣！你肯主動學習，已經好值得讚。有問題隨時再問我。';
+      if (/你識做咩|你可以做咩|有咩功能/.test(text)) return '我可以解釋教材詞語、提供例句、搵近義詞同反義詞，亦會教你做供字填充題的方法。';
+      if (/意思|解釋/.test(text)) return '你想查邊個詞語呢？可以直接輸入詞語，例如：「不可或缺係咩意思？」我就會話你知。';
+      return '我暫時未學識回答呢條問題。你可以試下問教材詞語意思、例句、近反義詞，或者問「供字填充題點做？」。我會一步步陪你諗！';
+    }
+
+    /* ===== 互動流程 ===== */
+    function resetQuestion() {
+      state.step = 1; state.trial = null; state.final = null; state.found = false;
+      state.keywordError = false; state.selectedWrong = ''; state.answerError = false;
+      state.answered = false; state.completed = [false, false, false, false];
+      state.helpLevel = 0; state.mistakesThisQuestion = 0; state.listenUnlocked = false;
+    }
+    function startPractice() {
+      state.qIndex = 0; state.sessionStars = 0; state.firstTry = 0; state.doneQuestions = [];
+      resetQuestion(); state.view = 'practice'; render();
+    }
+    function awardStar(label) {
+      state.stars += 1; state.sessionStars += 1; saveState(); updateHeader();
+      showReward(`+1 星星 · ${label}`);
+    }
+    function completeStep() {
+      const n = state.step;
+      if (n === 2 && !state.found) return;
+      if (n === 3 && !state.trial) return;
+      if (!state.completed[n - 1]) {
+        state.completed[n - 1] = true;
+        awardStar(`${steps[n - 1].title}完成`);
+      }
+      if (n < 4) { state.step = n + 1; state.helpLevel = 0; }
+      render();
+      if (n === 1) speak('下一步，找出句子入面嘅關鍵字。');
+    }
+    function checkAnswer() {
+      const q = questions[state.qIndex];
+      if (!state.final) return;
+      if (state.final === q.answer) {
+        state.answered = true;
+        if (state.mistakesThisQuestion === 0) state.firstTry += 1;
+        if (!state.doneQuestions.includes(state.qIndex)) state.doneQuestions.push(state.qIndex);
+        if (!state.completed[3]) { state.completed[3] = true; awardStar('答對題目'); }
+        render(); celebrate(24); speak('答啱啦，你做到！記住用呢個方法完成下一題。');
+      } else {
+        state.answerError = true; state.mistakesThisQuestion += 1; state.helpLevel = Math.max(state.helpLevel, 1);
+        render(); speak('差少少，再根據關鍵字諗多一次。答案未正確。你可以揀做法一，同小語傾關鍵字，用內置詞庫。或者揀做法二，討論關鍵字的意思或用法。');
+      }
+    }
+    function questionIsDone(i) {
+      return state.doneQuestions.includes(i);
+    }
+    function goToQuestion(i) {
+      if (!Number.isInteger(i) || i < 0 || i >= questions.length) return;
+      if (talk.open) closeTalk();
+      state.qIndex = i;
+      resetQuestion();
+      if (questionIsDone(i)) {
+        state.answered = true;
+        state.step = 4;
+        state.completed = [true, true, true, true];
+        state.final = questions[i].answer;
+      }
+      render();
+      speak(`第${i + 1}題`);
+    }
+    function nextQuestion() {
+      const n = questions.length;
+      for (let step = 1; step <= n; step++) {
+        const i = (state.qIndex + step) % n;
+        if (!questionIsDone(i)) {
+          goToQuestion(i);
+          return;
+        }
+      }
+      state.view = 'result'; render(); celebrate(36); speak('你完成晒今次練習，小語好欣賞你嘅堅持！');
+    }
+    const publicUtilitiesText = '香港的公用事業都和民生息息相關，例如電力、食水、燃料等，每一項都是我們日常生活中不可或缺的必需品。\n\n香港的電力分別由香港電燈和中華電力兩間公司供應。前者的服務範圍覆蓋整個香港島及鄰近的鴨脷洲、南丫島；後者則負責九龍、新界以及多個離島，例如大嶼山、長洲等。近年來，兩間電力公司亦積極發展風力發電和太陽能發電，希望為市民提供更環保的電力。\n\n香港的食水供應由香港政府轄下的水務署負責。水務署除了供應全港的食水外，還負責水塘管理、輸水管鋪設和維修等。如果食水供應出現問題，市民可立刻致電水務署的服務熱線尋求協助。\n\n香港的燃料供應分為煤氣和石油氣兩大類：香港煤氣是香港唯一的煤氣供應商，透過喉管為用戶提供煤氣；石油氣則由蜆殼、中國石化等公司提供服務，在全港各區的加油站設有石油氣加氣站。\n\n這些公司和政府部門一向為香港市民提供優質、方便和全面的服務。在可見的將來，它們將會繼續堅守崗位，為香港市民服務。';
+    const comprehensionTasks = [
+      { question: '課文提及了哪幾項公用事業？', options: ['電力、食水和燃料', '交通、教育和醫療', '房屋、金融和旅遊'], answer: '電力、食水和燃料', keyword: '第一段「電力、食水、燃料等」', explanation: '文章第一段直接指出電力、食水和燃料都是日常生活中不可或缺的必需品。' },
+      { question: '香港的電力分別由哪兩間公司供應？', options: ['香港電燈和中華電力', '水務署和香港煤氣', '蜆殼和中國石化'], answer: '香港電燈和中華電力', keyword: '第二段「香港電燈和中華電力」', explanation: '第二段說明香港的電力供應分別由香港電燈和中華電力負責。' },
+      { question: '香港的食水供應由哪個政府部門負責？', options: ['水務署', '香港電燈', '香港煤氣'], answer: '水務署', keyword: '第三段「水務署負責」', explanation: '第三段指出食水供應由香港政府轄下的水務署負責。' },
+      { question: '兩間電力公司積極發展哪些較環保的發電能源？', options: ['風力發電和太陽能發電', '煤和石油氣', '水力發電和核能發電'], answer: '風力發電和太陽能發電', keyword: '第二段「風力發電和太陽能發電」', explanation: '兩間公司除了使用傳統燃料，亦積極發展風力和太陽能發電。' },
+      { question: '香港的燃料供應可分為哪兩大類？', options: ['煤氣和石油氣', '電力和食水', '風力和太陽能'], answer: '煤氣和石油氣', keyword: '第四段「煤氣和石油氣兩大類」', explanation: '第四段說明燃料供應分為煤氣和石油氣兩大類。' }
+    ];
+    const imperativeTasks = [
+      { sentence: '在港鐵車廂內嚴禁飲食！', answer: '禁止', keyword: '嚴禁', explanation: '「嚴禁」表示不容許做某事，所以是禁止。' },
+      { sentence: '你必須穿著校服回校！', answer: '命令', keyword: '必須', explanation: '「必須」帶有要求對方遵從的語氣，所以是命令。' },
+      { sentence: '爸爸，你還是少喝點酒吧！', answer: '勸告', keyword: '還是', explanation: '說話者溫和建議爸爸少喝酒，所以是勸告。' },
+      { sentence: '請給我一張紙巾吧！', answer: '請求', keyword: '請', explanation: '「請」表示有禮貌地要求別人幫忙，所以是請求。' },
+      { sentence: '禁煙區內，嚴禁吸煙！', answer: '禁止', keyword: '嚴禁', explanation: '句子明確禁止在禁煙區吸煙。' },
+      { sentence: '請你努力溫習吧！', answer: '勸告', keyword: '努力溫習', explanation: '句子勸勉對方努力溫習，所以是勸告。' }
+    ];
+    const dictationWords = ['公用事業', '民生', '必需品', '範圍', '熱線', '崗位', '供應', '覆蓋', '提供', '挖掘', '鋪設', '維修', '尋求', '堅守', '傳統', '積極', '唯一', '優質', '全面', '息息相關', '不可或缺'].map(word => ({
+      word, clue: `${wordBank[word]?.meaning || '教材詞語。'} 共 ${Array.from(word).length} 個字。`
+    }));
+    const miniTaskCounts = { '祈使句': imperativeTasks.length, '課文理解': comprehensionTasks.length };
+    const miniIntros = {
+      '重組句子': '先搵主語同動詞，再排列其他詞語。排好之後讀一次，睇下意思完唔完整！',
+      '仿作句子': '先讀情境，再辨別指定語氣。用合適嘅祈使句表達，你一定做得到！',
+      '造句': '先明白教材詞語嘅意思，再諗一個生活情境，用自己嘅句子表達！',
+      '祈使句': '留意請、吧、不可、嚴禁同必須等詞語，判斷說話者嘅目的。',
+      '課文理解': '帶住問題讀《香港的公用事業》，按段落搵關鍵句，答案就藏喺入面！',
+      '溫習默書': '先讀熟教材詞語，再聽住寫。寫錯唔緊要，訂正之後就會記得更牢！'
+    };
+    function openCategory(name) {
+      if (!['重組句子', '仿作句子', '造句'].includes(name)) return;
+      const c = categories[name];
+      if (!c) return;
+      state.mini = {
+        category: name, answer: '', selected: '', feedback: null,
+        success: false, hint: false, covered: false, rewarded: false,
+        wordIndex: Math.floor(Math.random() * dictationWords.length),
+        taskIndex: Math.floor(Math.random() * (miniTaskCounts[name] || 1)), order: []
+      };
+      renderMiniModal();
+      speak(miniIntros[name]);
+    }
+
+    function miniTaskTotal(name) {
+      return miniTaskCounts[name] || 1;
+    }
+    function miniPickerHTML(m) {
+      const total = miniTaskTotal(m.category);
+      if (total < 2) return '';
+      return `<div class="mini-picker question-picker" role="group" aria-label="選擇題目"><span class="pick-label">揀題目</span>${Array.from({length: total}, (_, i) => `<button type="button" class="question-pick ${i === m.taskIndex ? 'current' : ''}" data-action="pick-mini" data-index="${i}" aria-label="第 ${i + 1} 題">${i + 1}</button>`).join('')}</div>`;
+    }
+    function pickMiniTask(i) {
+      const m = state.mini;
+      if (!m) return;
+      const total = miniTaskTotal(m.category);
+      if (!Number.isInteger(i) || i < 0 || i >= total || i === m.taskIndex) return;
+      if (talk.open) closeTalk();
+      m.taskIndex = i;
+      m.answer = '';
+      m.selected = '';
+      m.feedback = null;
+      m.success = false;
+      m.hint = false;
+      m.order = [];
+      m.rewarded = false;
+      renderMiniModal();
+      speak(`第${i + 1}題`);
+    }
+
+    function renderMiniModal() {
+      const m = state.mini;
+      if (!m) return;
+      const c = categories[m.category];
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" data-action="close-modal"><section class="modal mini-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" data-modal-card>
+          <div class="mini-heading"><div class="modal-icon">${icon(c.icon)}</div><h2 id="modal-title">${m.category}</h2><p>跟住技巧試一試，完成可得一顆星星。</p></div>
+          <div class="mini-skill"><strong>老師嘅做題技巧</strong><br>${c.skill}</div>
+          <div class="mini-step-list">${c.steps.map((step, i) => `<div class="mini-step-item"><span>${i + 1}</span>${step}</div>`).join('')}</div>
+          ${miniPickerHTML(m)}
+          ${renderMiniTask(m)}
+          ${m.feedback ? `<div class="mini-feedback ${m.feedback.type}" role="status">${esc(m.feedback.text)}</div>` : ''}
+          ${m.feedback && m.feedback.type === 'error' && ['重組句子','仿作句子','造句'].includes(m.category) ? supportChoiceHTML() : ''}
+          <div class="mini-tools"><button class="mini-tool-btn" data-action="mini-hint">${icon('bulb')} ${m.hint ? '小提示已打開' : '我需要小提示'}</button></div>
+          ${m.hint ? `<div class="mini-hint"><strong>小語提示你：</strong><br>${esc(getMiniHint(m))}</div>` : ''}
+          <div class="modal-actions">
+            <button class="secondary-btn" data-action="close-modal">返回主頁</button>
+            ${m.success ? `<button class="primary-btn" data-action="mini-restart">再練一次 ${icon('refresh')}</button>` : `<button class="primary-btn orange" data-action="mini-submit">完成，檢查答案 ${icon('check')}</button>`}
+          </div>
+        </section></div>`;
+      addListenButtons(document.getElementById('modal-root'));
+    }
+    function renderMiniTask(m) {
+      if (m.category === '重組句子') {
+        const task = reorderTasks[m.taskIndex];
+        return `
+          <div class="mini-task"><h3>把字詞重組成完整句子</h3><p>依次按字詞，排出意思完整、結構合理嘅句子。</p>
+          <div class="reorder-bank">${task.tokens.map((token, i) => `<button class="reorder-token" data-action="reorder-pick" data-index="${i}" ${m.order.includes(i) ? 'disabled' : ''}>${esc(token)}</button>`).join('')}</div>
+          <div class="reorder-answer">${m.order.map((tokenIndex, position) => `<button class="reorder-token" data-action="reorder-remove" data-index="${position}" aria-label="移除${esc(task.tokens[tokenIndex])}">${esc(task.tokens[tokenIndex])}</button>`).join('')}</div>
+          <div class="mini-tools"><button class="mini-tool-btn" data-action="reorder-reset">${icon('refresh')} 重新排列</button></div>
+          <p class="mini-input-note">按答案入面嘅字詞可以移除，再重新排列。</p></div>`;
+      }
+      if (m.category === '仿作句子') {
+        const task = imitationTasks[m.taskIndex];
+        return `
+          <div class="mini-task"><h3>祈使句情境仿作</h3><div class="mini-passage">情境：${esc(task.situation)}<br>指定語氣：<strong>${task.type}</strong></div>
+          <div class="mini-tools"><button class="mini-tool-btn" data-action="mini-listen">${icon('volume')} 聽情境</button></div>
+          <p class="mini-prompt">請用「${task.type}」語氣寫一句祈使句：</p>
+          <textarea class="mini-textarea" data-mini-input="answer" placeholder="寫出直接、合適嘅句子，記得句末標點。" aria-label="仿作句子答案">${esc(m.answer)}</textarea>
+          <p class="mini-input-note">內容要符合情境，句末通常使用感嘆號。</p></div>`;
+      }
+      if (m.category === '造句') {
+        const task = sentenceTasks[m.taskIndex];
+        return `
+          <div class="mini-task"><h3>教材詞語造句</h3><p>今日詞語：</p><div class="dictation-words"><span class="dictation-word">${task.word}</span></div>
+          <div class="mini-tools"><button class="mini-tool-btn" data-action="mini-listen">${icon('volume')} 聽詞語</button></div>
+          <p class="mini-prompt">請用「${task.word}」寫一個意思完整的句子：</p>
+          <textarea class="mini-textarea" data-mini-input="answer" placeholder="諗下人物、事情，同詞語點樣配合。" aria-label="造句答案">${esc(m.answer)}</textarea>
+          <p class="mini-input-note">句子要包括「${task.word}」，內容可以參考教材或自己創作。</p></div>`;
+      }
+      if (m.category === '祈使句') {
+        const task = imperativeTasks[m.taskIndex];
+        return `
+          <div class="mini-task"><h3>辨別祈使句的語氣</h3><div class="mini-example">${esc(task.sentence)}</div>
+          <div class="mini-tools"><button class="mini-tool-btn" data-action="mini-listen">${icon('volume')} 聽句子</button></div>
+          <p class="mini-prompt">這句祈使句屬於哪種語氣？</p>
+          <div class="mini-choice-list">${['請求', '勸告', '禁止', '命令'].map((o, i) => `<button class="mini-choice ${m.selected === o ? 'selected' : ''}" data-action="mini-choice" data-word="${o}">${['①', '②', '③', '④'][i]} ${o}</button>`).join('')}</div></div>`;
+      }
+      if (m.category === '課文理解') {
+        const task = comprehensionTasks[m.taskIndex];
+        return `
+          <div class="mini-task"><h3>《香港的公用事業》課文理解</h3><div class="mini-passage">${esc(publicUtilitiesText)}</div>
+          <div class="mini-tools"><button class="mini-tool-btn" data-action="mini-listen">${icon('volume')} 聽課文</button></div>
+          <p class="mini-prompt">${esc(task.question)}</p>
+          <div class="mini-choice-list">${task.options.map((o, i) => `<button class="mini-choice ${m.selected === o ? 'selected' : ''}" data-action="mini-choice" data-word="${esc(o)}">${['①', '②', '③'][i]} ${esc(o)}</button>`).join('')}</div></div>`;
+      }
+      const item = dictationWords[m.wordIndex];
+      if (!m.covered) return `
+        <div class="mini-task"><h3>教材默書範圍：先讀熟，再聽寫</h3><p>讀一讀以下 21 個詞語，記住字形。準備好後，按開始默寫。</p>
+        <div class="dictation-words">${dictationWords.map(x => `<span class="dictation-word">${x.word}</span>`).join('')}</div>
+        <div class="mini-tools"><button class="mini-tool-btn" data-action="mini-listen">${icon('volume')} 聽全部詞語</button><button class="mini-tool-btn" data-action="mini-start-dictation">${icon('pencil')} 我準備好，開始默寫</button></div>
+        <p class="mini-input-note">開始後詞語會遮住，小語會讀出其中一個詞語。</p></div>`;
+      return `
+        <div class="mini-task"><h3>聽詞語，寫答案</h3><div class="dictation-covered">詞語已遮住<br>聽清楚，再寫出你聽到的詞語。</div>
+        <div class="mini-tools"><button class="mini-tool-btn" data-action="mini-listen">${icon('volume')} 再聽一次</button></div>
+        <input class="mini-input" data-mini-input="answer" value="${esc(m.answer)}" placeholder="寫出詞語" autocomplete="off" aria-label="默書答案">
+        <p class="mini-input-note">唔記得點寫可以先聽多次，或者睇小提示。</p></div>`;
+    }
+    function getMiniHint(m) {
+      if (m.category === '重組句子') return reorderTasks[m.taskIndex].hint;
+      if (m.category === '仿作句子') return imitationTasks[m.taskIndex].hint;
+      if (m.category === '造句') return sentenceTasks[m.taskIndex].hint;
+      if (m.category === '祈使句') return `留意關鍵詞「${imperativeTasks[m.taskIndex].keyword}」，諗下說話者想請人幫忙、勸人、禁止，定係命令對方。`;
+      if (m.category === '課文理解') return `可以重讀${comprehensionTasks[m.taskIndex].keyword}，再核對選項。`;
+      return dictationWords[m.wordIndex].clue;
+    }
+    function submitMini() {
+      const m = state.mini;
+      if (!m || m.success) return;
+      const text = m.answer.trim();
+      let error = '';
+      let success = '';
+      if (m.category === '重組句子') {
+        const task = reorderTasks[m.taskIndex];
+        const answer = m.order.map(i => task.tokens[i]).join('');
+        if (m.order.length < task.tokens.length) error = '仲有字詞未排入答案，請將所有字詞放進句子。';
+        else if (answer !== task.answer) error = '次序未最合適。先找主語和動詞，再檢查「的、是、由」應該放喺邊。';
+        else success = `重組正確！完整句子是：「${task.answer}」。`;
+      } else if (m.category === '仿作句子') {
+        const task = imitationTasks[m.taskIndex];
+        if (!text) error = '先根據情境寫一句祈使句。';
+        else if (Array.from(text).length < 4) error = '句子有啲短，請寫清楚要對方做甚麼。';
+        else if (!/[！!]$/.test(text)) error = '祈使句的句末通常使用感嘆號「！」，請補上並再檢查。';
+        else if (!task.keywords.some(k => text.includes(k))) error = `再留意「${task.type}」語氣。${task.hint}`;
+        else success = `句子符合「${task.type}」語氣和情境！參考句式：「${task.example}」`;
+      } else if (m.category === '造句') {
+        const task = sentenceTasks[m.taskIndex];
+        if (!text) error = '先寫一個句子，大膽試下啦！';
+        else if (!text.includes(task.word)) error = `句子入面要包括教材詞語「${task.word}」呀。`;
+        else if (Array.from(text).length < 8) error = '再加多少少內容，寫清楚人物和事情。';
+        else success = `造句完成！你用「${task.word}」表達到完整意思。教材例句：「${task.example}」`;
+      } else if (m.category === '祈使句') {
+        const task = imperativeTasks[m.taskIndex];
+        if (!m.selected) error = '先揀一個你認為最合適嘅語氣。';
+        else if (m.selected !== task.answer) error = `再留意關鍵詞「${task.keyword}」，想想說話者嘅目的。`;
+        else success = `答啱啦！${task.explanation}`;
+      } else if (m.category === '課文理解') {
+        const task = comprehensionTasks[m.taskIndex];
+        if (!m.selected) error = '先揀一個你認為最合適嘅答案。';
+        else if (m.selected !== task.answer) error = `再重讀${task.keyword}，核對課文資料。`;
+        else success = `答啱啦！${task.explanation}`;
+      } else {
+        const answer = dictationWords[m.wordIndex].word;
+        if (!m.covered) error = '先按「我準備好，開始默寫」，遮住詞語先開始呀。';
+        else if (!text) error = '聽清楚之後，喺空格寫出詞語。';
+        else if (text !== answer) error = '差少少！再聽一次，留意每一個字嘅寫法，然後再試。';
+        else success = `默啱咗「${answer}」！聽清楚、記字形，你做到啦。`;
+      }
+      m.feedback = error ? { type: 'error', text: error } : { type: 'success', text: success };
+      if (!error) {
+        m.success = true;
+        if (!m.rewarded) {
+          m.rewarded = true; state.stars += 1; saveState(); updateHeader();
+          showReward(`+1 星星 · ${m.category}完成`);
+        }
+        renderMiniModal(); celebrate(18); speak('做得好！你啱啱用自己嘅努力完成咗練習。');
+      } else {
+        renderMiniModal();
+        if (m.feedback && ['重組句子','仿作句子','造句'].includes(m.category)) {
+          speak(m.feedback.text + ' 你可以揀做法一，同小語傾關鍵字。或者揀做法二，討論關鍵字的意思或用法。');
+        }
+      }
+    }
+    function showLeaveModal() {
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" data-action="close-modal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="leave-title" data-modal-card>
+          <div class="modal-icon">${icon('book')}</div><h2 id="leave-title">要暫停練習嗎？</h2><p>已經攞到嘅星星會幫你保留。下次再開始，會由第一題重新練習。</p>
+          <div class="modal-actions"><button class="secondary-btn" data-action="close-modal">繼續做題</button><button class="primary-btn" data-action="home">返回主頁</button></div>
+        </section></div>`;
+    }
+    let toastTimer;
+    function showToast(text) {
+      const el = document.getElementById('reward-toast');
+      clearTimeout(toastTimer); el.innerHTML = `${icon('bulb')}<span>${esc(text)}</span>`; el.classList.add('show');
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+    function showReward(text) {
+      const el = document.getElementById('reward-toast');
+      clearTimeout(toastTimer); el.innerHTML = `${icon('star')}<span>${esc(text)}</span>`; el.classList.add('show');
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+    }
+    function celebrate(count = 20) {
+      const box = document.getElementById('confetti');
+      const colors = ['#e9854f', '#f4c85a', '#72a98e', '#174c43', '#efad9b'];
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('span'); p.className = 'confetti-piece';
+        p.style.left = Math.random() * 100 + '%'; p.style.background = colors[i % colors.length];
+        p.style.animationDelay = Math.random() * .35 + 's'; p.style.transform = `rotate(${Math.random() * 180}deg)`;
+        box.appendChild(p); setTimeout(() => p.remove(), 2400);
+      }
+    }
+
+    document.addEventListener('click', e => {
+      const button = e.target.closest('[data-action]');
+      if (!button) return;
+      const action = button.dataset.action;
+      if (action === 'close-modal' && e.target.closest('[data-modal-card]') && !e.target.closest('button')) return;
+      if (action === 'toggle-chat') toggleChat();
+      if (action === 'close-chat') toggleChat(false);
+      if (action === 'chat-quick') sendChatMessage(button.dataset.question);
+      if (action === 'chat-speak') {
+        const message = chatState.messages.find(m => m.id === Number(button.dataset.id));
+        if (message) speak(message.text, true);
+      }
+      if (action === 'home') { document.getElementById('modal-root').innerHTML = ''; window.speechSynthesis?.cancel(); state.view = 'home'; render(); }
+      if (action === 'choose-fill') {
+        state.practiceType = '供字填充題';
+        questions = practiceSets[state.practiceType];
+        steps = supplySteps;
+        document.getElementById('modal-root').innerHTML = '';
+        state.view = 'intro'; render(); speak(encouragement);
+      }
+      if (action === 'category') return;
+      if (action === 'mini-choice' && state.mini && !state.mini.success) {
+        state.mini.selected = button.dataset.word; state.mini.feedback = null; renderMiniModal();
+      }
+      if (action === 'reorder-pick' && state.mini && !state.mini.success) {
+        const index = Number(button.dataset.index);
+        if (!state.mini.order.includes(index)) {
+          state.mini.order.push(index); state.mini.feedback = null; renderMiniModal();
+        }
+      }
+      if (action === 'reorder-remove' && state.mini && !state.mini.success) {
+        const position = Number(button.dataset.index);
+        state.mini.order.splice(position, 1);
+        state.mini.feedback = null; renderMiniModal();
+      }
+      if (action === 'reorder-reset' && state.mini && !state.mini.success) {
+        state.mini.order = []; state.mini.feedback = null; renderMiniModal();
+      }
+      if (action === 'mini-hint' && state.mini) { state.mini.hint = true; renderMiniModal(); }
+      if (action === 'mini-submit') submitMini();
+      if (action === 'mini-restart' && state.mini) openCategory(state.mini.category);
+      if (action === 'mini-start-dictation' && state.mini) {
+        if (!state.sound || !('speechSynthesis' in window)) {
+          showToast('默書練習需要語音，請先開啟語音或改用支援語音嘅瀏覽器。');
+          return;
+        }
+        state.mini.covered = true; state.mini.answer = ''; state.mini.feedback = null;
+        renderMiniModal(); speak(dictationWords[state.mini.wordIndex].word);
+        document.querySelector('[data-mini-input="answer"]')?.focus();
+      }
+      if (action === 'mini-listen' && state.mini) {
+        const m = state.mini;
+        let text = '';
+        if (m.category === '重組句子') text = `請重組以下字詞：${reorderTasks[m.taskIndex].tokens.join('，')}`;
+        if (m.category === '仿作句子') { const task = imitationTasks[m.taskIndex]; text = `情境：${task.situation}。指定語氣：${task.type}`; }
+        if (m.category === '造句') text = sentenceTasks[m.taskIndex].word;
+        if (m.category === '祈使句') text = imperativeTasks[m.taskIndex].sentence;
+        if (m.category === '課文理解') text = publicUtilitiesText;
+        if (m.category === '溫習默書') text = m.covered ? dictationWords[m.wordIndex].word : dictationWords.map(x => x.word).join('，');
+        speak(text);
+      }
+      if (action === 'start') startPractice();
+      if (action === 'restart') startPractice();
+      if (action === 'toggle-sound') { state.sound = !state.sound; if (!state.sound) window.speechSynthesis?.cancel(); saveState(); updateHeader(); showToast(`語音已${state.sound ? '開啟' : '關閉'}。`); }
+      if (action === 'speak-encouragement') speak(encouragement, true);
+      if (action === 'retry-own-read') {
+        state.listenUnlocked = true;
+        render();
+        return;
+      }
+      if (action === 'read-question') {
+        const q = questions[state.qIndex]; const fill = state.step === 3 ? (state.trial || '空格') : state.step === 4 ? (state.final || '空格') : '空格';
+        speak(q.before + fill + q.after, true);
+      }
+      if (action === 'complete-step') completeStep();
+      if (action === 'keyword') {
+        const q = questions[state.qIndex]; const word = button.dataset.word;
+        if (word === q.keyword) { state.found = true; state.keywordError = false; render(); speak(`搵到啦，關鍵字係${q.keyword}。`); }
+        else { state.selectedWrong = word; state.keywordError = true; render(); }
+      }
+      if (action === 'trial') { state.trial = button.dataset.word; render(); }
+      if (action === 'final') { state.final = button.dataset.word; state.answerError = false; render(); }
+      if (action === 'check-answer') checkAnswer();
+      if (action === 'open-bank-talk') openTalk('bank');
+      if (action === 'open-ai-talk') openTalk('ai');
+      if (action === 'close-talk' && e.target.closest('[data-talk-card]') && !e.target.closest('.talk-close')) return;
+      if (action === 'close-talk') closeTalk();
+      if (action === 'talk-quick') sendTalk(button.dataset.question);
+      if (action === 'talk-speak') {
+        const msg = talk.messages[Number(button.dataset.index)];
+        if (msg) speak(msg.text, true);
+      }
+      if (action === 'talk-speak-context' && talk.ctx) {
+        const c = talk.ctx;
+        speak(`題目：${c.sentence}。關鍵字：${c.keyword}。剛才的答案：${c.chosen}。`, true);
+      }
+      if (action === 'read-screen') speak(visibleScreenText(), true);
+      if (action === 'speak-text') speak(button.dataset.text || button.innerText, true);
+      if (action === 'next-question') nextQuestion();
+      if (action === 'pick-question') goToQuestion(Number(button.dataset.index));
+      if (action === 'pick-mini' && state.mini) pickMiniTask(Number(button.dataset.index));
+      if (action === 'hint') {
+        state.helpLevel = state.step === 1 ? 1 : Math.min(2, state.helpLevel + 1);
+        if (state.step === 2 && state.helpLevel >= 1) { state.found = true; state.keywordError = false; }
+        render();
+      }
+      if (action === 'leave-practice') showLeaveModal();
+      if (action === 'close-modal') { document.getElementById('modal-root').innerHTML = ''; state.mini = null; window.speechSynthesis?.cancel(); }
+    });
+    document.getElementById('chat-form').addEventListener('submit', e => {
+      e.preventDefault();
+      sendChatMessage(document.getElementById('chat-input').value);
+    });
+    document.getElementById('chat-send').addEventListener('click', () => {
+      sendChatMessage(document.getElementById('chat-input').value);
+    });
+    document.getElementById('chat-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        sendChatMessage(document.getElementById('chat-input').value);
+      }
+    });
+    document.addEventListener('click', e => {
+      if (e.target && e.target.closest && e.target.closest('#talk-send')) {
+        const input = document.getElementById('talk-input');
+        sendTalk(input ? input.value : '');
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target && e.target.id === 'talk-input') {
+        e.preventDefault();
+        sendTalk(e.target.value);
+      }
+    });
+    document.addEventListener('submit', e => {
+      if (e.target && e.target.id === 'talk-form') {
+        e.preventDefault();
+        const input = document.getElementById('talk-input');
+        sendTalk(input ? input.value : '');
+      }
+    });
+    document.addEventListener('input', e => {
+      const field = e.target.closest('[data-mini-input]');
+      if (!field || !state.mini) return;
+      state.mini[field.dataset.miniInput] = field.value;
+      state.mini.feedback = null;
+      document.querySelector('.mini-feedback')?.remove();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.getElementById('modal-root').innerHTML = ''; state.mini = null; window.speechSynthesis?.cancel();
+        if (chatState.open) toggleChat(false);
+      }
+    });
+
+
+    /* ===== 詞語運用：答錯後兩種互動 ===== */
+    const talk = { open: false, mode: 'bank', ctx: null, messages: [], busy: false };
+
+    function supportChoiceHTML() {
+      return `<div class="support-choices"><p>答案未正確。你可以揀一種方法，討論關鍵字的意思或用法：</p><div class="support-choice-row"><button type="button" class="support-choice-btn" data-action="open-bank-talk">做法一：同小語傾關鍵字（內置詞庫）</button><button type="button" class="support-choice-btn ai" data-action="open-ai-talk">做法二：同生成式 AI 討論關鍵字</button></div></div>`;
+    }
+
+    function bankEntry(word) {
+      if (!word) return null;
+      if (wordBank[word]) return { word, item: wordBank[word] };
+      const hits = Object.keys(wordBank).filter(w => word.includes(w)).sort((a, b) => b.length - a.length);
+      if (hits.length) return { word: hits[0], item: wordBank[hits[0]], partial: true };
+      return null;
+    }
+
+    function currentTalkContext() {
+      if (state.mini && state.mini.feedback && state.mini.feedback.type === 'error') {
+        const m = state.mini;
+        if (m.category === '重組句子') {
+          const task = reorderTasks[m.taskIndex];
+          return { sentence: '請重組：' + task.tokens.join('、'), keyword: task.tokens.join('、'), chosen: m.order.map(i => task.tokens[i]).join('') || '（未排好）', hint: task.hint, kind: '重組句子' };
+        }
+        if (m.category === '仿作句子') {
+          const task = imitationTasks[m.taskIndex];
+          return { sentence: '情境：' + task.situation + '。指定語氣：' + task.type, keyword: task.keywords.join('、'), chosen: m.answer || '（未寫）', hint: task.hint, kind: '仿作句子' };
+        }
+        if (m.category === '造句') {
+          const task = sentenceTasks[m.taskIndex];
+          return { sentence: '請用「' + task.word + '」寫一個意思完整的句子。', keyword: task.word, chosen: m.answer || '（未寫）', hint: task.hint, kind: '造句', example: task.example };
+        }
+      }
+      const q = questions[state.qIndex];
+      const sentence = q.before + '＿＿' + q.after;
+      return { sentence, keyword: q.keyword, chosen: state.final || '（未選）', hint: q.hint, kind: state.practiceType };
+    }
+
+    function openTalk(mode) {
+      const toast = document.getElementById('reward-toast');
+      if (toast) toast.classList.remove('show');
+      talk.open = true;
+      talk.mode = mode;
+      talk.ctx = currentTalkContext();
+      talk.busy = false;
+      const c = talk.ctx;
+      if (mode === 'bank') {
+        talk.messages = [{ role: 'assistant', text: `你剛才的答案是「${c.chosen}」。我哋用內置詞庫，一齊睇下關鍵字「${c.keyword}」。你可以問關鍵字係咩意思，或者點樣用嚟提示答案。我唔會直接講正確答案。` }];
+      } else {
+        talk.messages = [{ role: 'assistant', text: `你剛才的答案是「${c.chosen}」。呢度係做法二。你可以問關鍵字「${c.keyword}」的意思或用法。如果未連接生成式 AI，我會用題目提示同詞庫引導你，並講明這不是生成式 AI 的回覆。` }];
+      }
+      renderTalk();
+      speak(talkIntroSpeech());
+    }
+
+    function talkIntroSpeech() {
+      const c = talk.ctx;
+      const head = `題目：${String(c.sentence).replace(/。$/, '')}。關鍵字：${c.keyword}。剛才的答案：${c.chosen}。`;
+      const first = talk.messages[0] ? talk.messages[0].text : '';
+      return head + first;
+    }
+
+    function closeTalk() {
+      talk.open = false;
+      const root = document.getElementById('talk-root');
+      if (root) root.innerHTML = '';
+    }
+
+    function bankReply(raw) {
+      const c = talk.ctx;
+      const text = String(raw || '').replace(/\s+/g, '');
+      if (/答案|正確答案|應該填/.test(text)) {
+        return '我唔直接講正確答案。你可以再睇關鍵字「' + c.keyword + '」，想想佢提示空格應該係咩意思。';
+      }
+      if (/我揀|我寫|用法|點用|意思/.test(text) && /我|揀|寫|呢個詞|剛才/.test(text) && !/關鍵字/.test(text)) {
+        return explainChosen(c);
+      }
+      if (/用法|點樣提示|提示/.test(text) && !/意思|解釋/.test(text)) {
+        return `關鍵字「${c.keyword}」係句子入面提示答案的線索。\n\n${c.hint}\n\n你可以將呢個線索，同你剛才的答案「${c.chosen}」比較一下。`;
+      }
+      if (/意思|解釋|關鍵字/.test(text)) {
+        return explainKeyword(c);
+      }
+      if (/我揀|剛才|錯/.test(text)) return explainChosen(c);
+      return '你可以問：「關鍵字係咩意思？」、「關鍵字點樣提示答案？」或者「我揀的詞語係咩意思？」。';
+    }
+
+    function keywordGuide(keyword) {
+      if (keywordGuides[keyword]) return keywordGuides[keyword];
+      return null;
+    }
+
+    function explainKeyword(c) {
+      const guide = keywordGuide(c.keyword);
+      if (guide) {
+        return `關鍵字「${c.keyword}」的意思：${guide.meaning}\n\n理據：${guide.reason}\n\n再對照句子：「${c.sentence}」`;
+      }
+      const found = bankEntry(c.keyword);
+      if (found && !found.partial) {
+        return `關鍵字「${found.word}」的意思：${found.item.meaning}\n例句：${found.item.example}\n\n理據：這個意思來自詞語本身的解釋，可以放回句子「${c.sentence}」再讀一次。`;
+      }
+      if (found && found.partial) {
+        return `關鍵字「${c.keyword}」裏面有「${found.word}」。「${found.word}」的意思：${found.item.meaning}\n例句：${found.item.example}\n\n理據：可以先理解「${found.word}」，再對照句子「${c.sentence}」，看看整段關鍵字在句子裏說甚麼。`;
+      }
+      return `關鍵字「${c.keyword}」要放回句子裏理解：「${c.sentence}」。\n\n理據：${c.hint}`;
+    }
+
+    function explainChosen(c) {
+      const found = bankEntry(c.chosen);
+      if (found) {
+        return `你剛才的答案涉及「${found.word}」。\n意思：${found.item.meaning}\n例句：${found.item.example}\n\n理據：試把這個意思放回句子：「${c.sentence}」，看看是否配合關鍵字「${c.keyword}」。`;
+      }
+      const guide = keywordGuide(c.keyword);
+      const keyLine = guide ? `關鍵字「${c.keyword}」的意思：${guide.meaning}\n理據：${guide.reason}` : `關鍵字「${c.keyword}」可以放回句子裏理解。理據：${c.hint}`;
+      if (!c.chosen || /未選|未寫|未排好/.test(c.chosen)) {
+        return `你剛才還未選定答案。\n\n${keyLine}`;
+      }
+      return `你剛才的答案是「${c.chosen}」。\n\n${keyLine}\n\n試把你的答案放回句子：「${c.sentence}」，看看意思是否配合這個關鍵字。`;
+    }
+
+    function renderTalk() {
+      const root = document.getElementById('talk-root');
+      if (!talk.open) { root.innerHTML = ''; return; }
+      const c = talk.ctx;
+      const isAI = talk.mode === 'ai';
+      root.innerHTML = `
+        <div class="talk-backdrop" data-action="close-talk">
+          <section class="talk-card" data-talk-card role="dialog" aria-modal="true" aria-labelledby="talk-title">
+            <div class="talk-head">
+              <div>
+                <h2 id="talk-title">${isAI ? '生成式 AI 討論' : '詞庫討論：關鍵字'}</h2>
+                <span class="talk-tag">${isAI ? '做法二：優先使用生成式 AI。未連接時，會用題目提示同詞庫回覆，並講明不是生成式 AI。' : '做法一：內置詞庫，不是生成式 AI。'}</span>
+              </div>
+              <button type="button" class="talk-close" data-action="close-talk">關閉</button>
+            </div>
+            <div class="talk-context">題目：${esc(c.sentence)}<br>關鍵字：${esc(c.keyword)}<br>剛才的答案：${esc(c.chosen)}<br><button type="button" class="listen-chip" data-action="talk-speak-context">讀出題目、關鍵字和剛才的答案</button></div>
+            <div class="talk-log" id="talk-log">${talk.messages.map((m, i) => `<div class="talk-msg ${m.role}">${esc(m.text)}<button type="button" class="listen-chip" data-action="talk-speak" data-index="${i}">讀出這段</button></div>`).join('')}${talk.busy ? '<div class="talk-msg assistant">正在準備回覆……</div>' : ''}</div>
+            <div class="talk-quick">
+              <button type="button" data-action="talk-quick" data-question="關鍵字係咩意思？">關鍵字係咩意思？</button>
+              <button type="button" data-action="talk-quick" data-question="關鍵字點樣提示答案？">關鍵字點樣提示答案？</button>
+              <button type="button" data-action="talk-quick" data-question="我揀的詞語係咩意思，點用？">我的答案係咩意思？</button>
+            </div>
+            <form class="talk-form" id="talk-form">
+              <input id="talk-input" maxlength="160" autocomplete="off" placeholder="輸入你想討論的問題……" aria-label="輸入想討論的問題">
+              <button type="button" id="talk-send">送出</button>
+            </form>
+            <div class="talk-note">
+              ${isAI ? '學生的問題、句子和剛才的答案，會在已連接時傳給生成式 AI。請勿輸入姓名。' : '只使用這個網頁內置的詞庫和題目提示，對話不會傳到外面。'}
+              ${isAI ? `<details class="teacher-ai"><summary>教師設定生成式 AI 連接</summary>
+                <label>AI 服務網址<input id="ai-endpoint" value="${esc(localStorage.getItem('word-ai-endpoint') || 'https://api.openai.com/v1/chat/completions')}"></label>
+                <label>模型名稱<input id="ai-model" value="${esc(localStorage.getItem('word-ai-model') || 'gpt-4o-mini')}"></label>
+                <label>API 金鑰（只留在這部電腦的瀏覽器，不會寫入網頁檔）<input id="ai-key" type="password" value="${esc(localStorage.getItem('word-ai-key') || '')}" autocomplete="off"></label>
+                <p>瀏覽器直接連接部分 AI 服務時，可能被網站限制擋住。若未能連接，對話會如實顯示未能連接，不會改用詞庫假裝是生成式 AI。</p>
+              </details>` : ''}
+            </div>
+          </section>
+        </div>`;
+      const log = document.getElementById('talk-log');
+      if (log) log.scrollTop = log.scrollHeight;
+      addListenButtons(document.getElementById('talk-root'));
+    }
+
+    function saveTeacherAISettings() {
+      const endpoint = document.getElementById('ai-endpoint');
+      const model = document.getElementById('ai-model');
+      const key = document.getElementById('ai-key');
+      try {
+        if (endpoint) localStorage.setItem('word-ai-endpoint', endpoint.value.trim());
+        if (model) localStorage.setItem('word-ai-model', model.value.trim());
+        if (key) localStorage.setItem('word-ai-key', key.value.trim());
+      } catch (e) {}
+    }
+
+    async function askGenerativeAI(userText) {
+      saveTeacherAISettings();
+      const endpoint = (localStorage.getItem('word-ai-endpoint') || 'https://api.openai.com/v1/chat/completions').trim();
+      const model = (localStorage.getItem('word-ai-model') || 'gpt-4o-mini').trim();
+      const key = (localStorage.getItem('word-ai-key') || '').trim();
+      if (!key) {
+        return '而家未連接生成式 AI，所以以下回覆不是生成式 AI 寫的。\n\n' + bankReply(userText);
+      }
+      const c = talk.ctx;
+      const system = '你是協助香港小學生做詞語運用練習的老師。學生剛才答錯。請用適合小學生的繁體中文（可以夾粵語），解釋關鍵字的意思或用法，引導學生自己再想，不要直接說出正確答案，也不要列出應填的詞語。如果學生追問答案，只給思考方法。回覆要短，不超過120字。';
+      const context = `題型：${c.kind}\n句子：${c.sentence}\n關鍵字：${c.keyword}\n學生剛才的答案：${c.chosen}\n題目提示（可參考，但不要直接給答案）：${c.hint}`;
+      const history = talk.messages.slice(-8).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text }));
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: 'system', content: system + '\n' + context }, ...history, { role: 'user', content: userText }]
+        })
+      });
+      if (!res.ok) {
+        return '生成式 AI 未能回覆，所以以下內容不是生成式 AI 寫的。\n\n' + bankReply(userText);
+      }
+      const data = await res.json();
+      const text = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+      if (!text) return '生成式 AI 沒有傳回文字。這不是詞庫的回覆。';
+      return String(text).trim();
+    }
+
+    async function sendTalk(raw) {
+      const text = String(raw || '').trim();
+      if (!text || talk.busy || !talk.open) return;
+      talk.messages.push({ role: 'user', text });
+      if (talk.mode === 'bank') {
+        const reply = bankReply(text);
+        talk.messages.push({ role: 'assistant', text: reply });
+        renderTalk();
+        speak(reply);
+        return;
+      }
+      talk.busy = true;
+      renderTalk();
+      let reply = '';
+      try {
+        reply = await askGenerativeAI(text);
+      } catch (e) {
+        reply = '未能連接生成式 AI，所以以下回覆不是生成式 AI 寫的。\n\n' + bankReply(text);
+      }
+      talk.busy = false;
+      talk.messages.push({ role: 'assistant', text: reply });
+      renderTalk();
+      speak(reply);
+    }
+
+
+    function visibleScreenText() {
+      const parts = [];
+      const talkRoot = document.getElementById('talk-root');
+      const modal = document.getElementById('modal-root');
+      const main = document.getElementById('main');
+      if (talk.open && talkRoot) parts.push(talkRoot.innerText);
+      else if (modal && modal.innerText.trim()) parts.push(modal.innerText);
+      else if (main) parts.push(main.innerText);
+      return parts.join('。').replace(/讀出這段/g, ' ').replace(/讀出題目、關鍵字和剛才的答案/g, ' ').replace(/\s+/g, ' ').trim() || '而家畫面沒有可以讀出的文字。';
+    }
+
+    function addListenButtons(root) {
+      if (!root) return;
+      const selectors = ['h1', 'h2', 'p', '.instruction h1', '.inline-feedback', '.hint-card', '.support-choices p', '.mini-feedback', '.mini-hint', '.mini-skill', '.intro-step', '.answer-explain', '.category-desc', '.category-title', '.encourage-note', '.progress-message'];
+      const matched = [...root.querySelectorAll(selectors.join(','))];
+      matched.forEach(el => {
+        if (matched.some(other => other !== el && other.contains(el))) return;
+        if (el.querySelector(':scope > .listen-chip')) return;
+        const text = el.innerText.replace(/讀出這段/g, '').trim();
+        if (!text) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'listen-chip';
+        btn.dataset.action = 'speak-text';
+        btn.dataset.text = text;
+        btn.textContent = '讀出這段';
+        el.appendChild(btn);
+      });
+    }
+
+    /* ===== 初始化 ===== */
+    document.getElementById('brand-icon').innerHTML = icon('book');
+    document.getElementById('top-star-icon').innerHTML = icon('star');
+    document.getElementById('chat-launcher-icon').innerHTML = icon('chat');
+    document.getElementById('chat-avatar-icon').innerHTML = icon('chat');
+    document.getElementById('chat-close-icon').innerHTML = icon('close');
+    document.getElementById('chat-send-icon').innerHTML = icon('send');
+    render();
+    renderChat();
+  </script>
+</body>
+</html>
